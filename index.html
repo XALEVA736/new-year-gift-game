@@ -573,15 +573,25 @@ function initPhaserTown(){
    this.pug=this.add.sprite(625,395,'bodya',0).setScale(.43).setOrigin(.5,.88).setDepth(999);
    this.pug.play('bodya_down');
    this.tweens.add({targets:this.pug,y:'+=3',duration:850,yoyo:true,repeat:-1,ease:'Sine.inOut'});
-   // Постоянная реплика Боди над ним: объясняет, что делать в лавках.
+   // Приветствие Боди над ним в начале игры.
    this.pugHint=this.add.container(this.pug.x,this.pug.y-112).setDepth(1400);
    const hintWidth=250;
    const hintBg=this.add.rectangle(0,0,hintWidth,58,0x10291f,.98).setStrokeStyle(2,0xe8cc8b,1);
-   const hintText=this.add.text(0,0,'🐶 Заходи в магазин и выбери из трёх товаров тот, который тебе нравится больше всего!',{
+   const hintText=this.add.text(0,0,'🐶 Привет! Я Бодя. Я пришёл тебе помочь!',{
     fontFamily:'Georgia',fontSize:'12px',fontStyle:'bold',color:'#fff0ca',
     align:'center',wordWrap:{width:hintWidth-20},lineSpacing:2
    }).setOrigin(.5);
    this.pugHint.add([hintBg,hintText]);
+   // Приветствие видно 10 секунд, затем облачко плавно исчезает.
+   this.time.delayedCall(10000,()=>{
+    if(this.pugHint){
+     const bubble=this.pugHint;
+     this.tweens.add({targets:bubble,alpha:0,duration:650,ease:'Sine.easeOut',onComplete:()=>{
+      bubble.destroy();
+      if(this.pugHint===bubble)this.pugHint=null;
+     }});
+    }
+   });
    // Бодя — спутник: он не имеет физической коллизии и никогда не блокирует Женю.
    this.cameras.main.setBounds(0,0,W,H);this.cameras.main.startFollow(this.player,true,.10,.10);this.cameras.main.setZoom(Math.min(this.scale.width/720,.90));
    this.cursors=this.input.keyboard.createCursorKeys();this.keys=this.input.keyboard.addKeys('W,A,S,D,E');
