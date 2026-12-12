@@ -643,19 +643,23 @@ function initPhaserTown(){
    this.tweens.add({targets:this.pug,y:'+=3',duration:850,yoyo:true,repeat:-1,ease:'Sine.inOut'});
    // Две последовательные реплики Боди: приветствие и подсказка про выбор товара.
    this.pugHint=this.add.container(this.pug.x,this.pug.y-112).setDepth(1400);
-   const hintWidth=300;
-   const hintBg=this.add.rectangle(0,0,hintWidth,76,0x10291f,.99).setStrokeStyle(3,0xe8cc8b,1);
+   const hintWidth=310;
+   const hintBg=this.add.rectangle(0,0,hintWidth,70,0x10291f,.99).setStrokeStyle(3,0xe8cc8b,1);
    const hintText=this.add.text(0,0,'🐶 Привет! Я Бодя. Я пришёл тебе помочь!',{
-    fontFamily:'Georgia',fontSize:'24px',fontStyle:'bold',color:'#fff4d5',
-    align:'center',wordWrap:{width:hintWidth-24},lineSpacing:4,
+    fontFamily:'Georgia',fontSize:'18px',fontStyle:'bold',color:'#fff4d5',
+    align:'center',wordWrap:{width:hintWidth-28},lineSpacing:3,
     stroke:'#10291f',strokeThickness:1
    }).setOrigin(.5);
+   hintBg.setSize(hintWidth,hintText.height+26);
    this.pugHint.add([hintBg,hintText]);
    // Первое приветствие — 5 секунд.
    this.time.delayedCall(5000,()=>{
     if(!this.pugHint)return;
-    hintText.setText('🐶 Заходи в магазин и выбери из трёх товаров тот, который тебе нравится больше всего!');
-    hintBg.setSize(hintWidth,112);
+    // Вторая реплика короче и компактнее, чтобы гарантированно помещаться в облачко на телефоне.
+    hintText.setFontSize('16px');
+    hintText.setWordWrapWidth(hintWidth-34,true);
+    hintText.setText('🐶 Заходи в магазин! Выбери один из трёх подарков — тот, который понравится тебе больше всего!');
+    hintBg.setSize(hintWidth,Math.max(78,hintText.height+34));
     // Вторая подсказка — 10 секунд, затем плавное исчезновение.
     this.time.delayedCall(10000,()=>{
      if(this.pugHint){
