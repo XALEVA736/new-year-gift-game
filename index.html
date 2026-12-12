@@ -326,9 +326,15 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 }
 
 
-/* На телефонах скрываем только инструкцию для компьютера; остальные подсказки остаются. */
-@media screen and (max-width: 600px) {
-  .town-desktop-instructions { display: none !important; }
+/* На узких экранах скрываем только строку с компьютерной инструкцией. */
+@media only screen and (max-width: 600px) {
+  #computer-instructions {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 }
 \n</style></head>
 <body><div id="snowbg"></div><main>
@@ -384,7 +390,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
   </div>
   <button class="town-action" id="townInteract" onclick="townInteract()">Поговорить / Осмотреть</button>
  </div>
- <p class="town-help town-desktop-instructions">Компьютер: WASD или стрелки. Телефон: кнопки управления. Подойди к Боде или магазину и нажми E.</p>
+ <p class="town-help" id="computer-instructions">Компьютер: WASD или стрелки. Телефон: кнопки управления. Подойди к Боде или магазину и нажми E.</p>
  <div class="town-collection" id="townCollection"><span>Твоя коллекция:</span><span id="townCollectionItems">Пока пуста</span></div>
  <p class="town-help">Внутри магазина нажимай на витрины, чтобы собирать конкретные находки. Можно вернуться на улицу в любой момент.</p>
  <button class="btn" id="level1next" disabled onclick="startDiscovery()">Продолжить приключение</button>
