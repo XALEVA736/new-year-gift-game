@@ -214,6 +214,40 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  .spot-clothes{left:68%;top:44%}.spot-bags{left:84%;top:44%}.spot-shoes{left:95%;top:44%}
 }
 
+
+/* Живой слой поверх иллюстрации: героиня, Снежка и снег */
+.town-frame{position:relative;isolation:isolate}
+#townCanvas{display:none}
+.town-hotspots{z-index:2}
+.town-snow-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.65;
+ background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 72% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 48% 68%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 82%,#fff 98%,transparent);
+ background-size:145px 130px,190px 160px,170px 145px,120px 110px;animation:citySnow 12s linear infinite}
+@keyframes citySnow{to{background-position:0 260px,0 320px,0 290px,0 220px}}
+.town-hero{position:absolute;z-index:4;left:50%;top:82%;width:42px;height:65px;transform:translate(-50%,-50%);pointer-events:none;
+ filter:drop-shadow(0 5px 4px #10202b88);transition:left .055s linear,top .055s linear}
+.town-hero span{position:absolute;display:block}
+.town-hero .hero-shadow{width:34px;height:10px;border-radius:50%;background:#24374488;left:4px;bottom:0}
+.town-hero .hero-body{font-size:33px;left:4px;top:20px;line-height:1}
+.town-hero .hero-head{font-size:25px;left:8px;top:0;line-height:1}
+.town-hero .hero-scarf{font-size:19px;left:22px;top:24px;line-height:1}
+.town-hero.walking .hero-body{animation:heroBob .24s ease-in-out infinite alternate}
+.town-hero.walking .hero-head{animation:heroBob .24s ease-in-out infinite alternate-reverse}
+@keyframes heroBob{to{transform:translateY(-3px)}}
+.town-cat{position:absolute;z-index:3;left:57%;top:76%;font-size:30px;filter:drop-shadow(0 5px 4px #172a3288);animation:catIdle 1.8s ease-in-out infinite;cursor:pointer}
+@keyframes catIdle{50%{transform:translateY(-5px)}}
+.town-cat:after{content:"Снежка";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:10px Georgia;color:#fff4d6;text-shadow:0 1px 4px #172a32;white-space:nowrap}
+.town-controls{display:flex}
+.town-action:disabled{opacity:.5}
+.town-spot{z-index:3;min-width:63px;min-height:50px}
+.town-spot small{font-size:9px}
+.town-collection{background:#ffffff0c}
+@media(max-width:520px){
+ .town-frame{aspect-ratio:1.18/1;min-height:245px}
+ .town-hero{transform:translate(-50%,-50%) scale(.85)}
+ .town-cat{font-size:25px}
+ .town-controls{display:flex}
+}
+
 </style></head>
 <body><div id="snowbg"></div><main>
 <header><span>Зимнее приключение</span><div class="seal">✦</div><span>Для Жени</span></header>
@@ -255,7 +289,12 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
    <button class="town-spot spot-bags" onclick="townOpenShop('bags')" aria-label="Лавка сумок"><span>◇</span><small>Сумки</small></button>
    <button class="town-spot spot-shoes" onclick="townOpenShop('shoes')" aria-label="Обувная мастерская"><span>✦</span><small>Обувь</small></button>
   </div>
-  <div class="town-toast" id="townToast">Добро пожаловать, Женя!</div>
+  <div class="town-snow-overlay" aria-hidden="true"></div>
+  <div class="town-cat" id="townCat" title="Снежка">🐈</div>
+  <div class="town-hero" id="townHero" aria-label="Женя, героиня игры">
+   <span class="hero-shadow"></span><span class="hero-body">🧥</span><span class="hero-head">👩🏻</span><span class="hero-scarf">🧣</span>
+  </div>
+  <div class="town-toast" id="townToast">Женя, исследуй город! Используй стрелки или WASD.</div>
  </div>
  <div class="town-controls">
   <div class="dpad" aria-label="Управление персонажем">
@@ -266,7 +305,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
   </div>
   <button class="town-action" id="townInteract" onclick="townInteract()">Осмотреть</button>
  </div>
- <p class="town-help">Нажимай на светящиеся метки у витрин. Можно выбрать до трёх любимых мест.</p>
+ <p class="town-help">Управление: WASD или стрелки. На телефоне — кнопки ниже. Подойди к светящейся витрине и нажми «Осмотреть» или E.</p>
  <div class="town-collection" id="townCollection"><span>Твоя коллекция:</span><span id="townCollectionItems">Пока пуста</span></div>
  <button class="btn" id="level1next" disabled onclick="startDiscovery()">Продолжить приключение</button>
  <div class="town-modal" id="townModal" style="display:none">
@@ -406,6 +445,11 @@ function townDrawPlayer(){
 }
 function townDraw(){
  const c=townCtx;c.clearRect(0,0,640,420);
+ const hero=document.getElementById('townHero');
+ if(hero){hero.style.left=(townPlayer.x/640*100)+'%';hero.style.top=(townPlayer.y/420*100)+'%';
+  hero.classList.toggle('walking',!!(townKeys.up||townKeys.down||townKeys.left||townKeys.right));
+  hero.style.transform='translate(-50%,-50%)'+(townPlayer.dir==='left'?' scaleX(-1)':'');}
+
  townRect(0,0,640,420,'#b9d2d1');
  townRect(0,0,640,420,'#d8e5df');
  // snow-covered ground and winding path
@@ -441,6 +485,10 @@ function townLoop(ts){
  requestAnimationFrame(townLoop);
 }
 function townToast(t){const el=document.getElementById('townToast');el.textContent=t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+document.getElementById('townCat').addEventListener('click',()=>{
+ townToast('Снежка машет хвостиком и зовёт тебя исследовать город! 🐾');
+});
+
 
 function townOpenShop(id){
  const s=townShops.find(x=>x.id===id); if(!s)return;
