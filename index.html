@@ -309,7 +309,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  <div class="game-hud"><span id="townObjective">✦ Найди магазинчики</span><span id="townCount">0 / 3 находки</span></div>
  <div class="town-frame phaser-frame">
   <div id="phaserTown" aria-label="Игровой мир Зимнего города"></div>
-  <div class="town-toast" id="townToast">Женя, добро пожаловать! Исследуй город и найди Бодю.</div>
+  <div class="town-toast" id="townToast">Женя, добро пожаловать! Исследуй город — Бодя играет на площади.</div>
   <div class="town-modal" id="townModal" style="display:none">
    <div class="town-modal-card">
     <div class="town-modal-icon" id="townModalIcon">🐶</div>
@@ -608,58 +608,64 @@ function initPhaserTown(){
    const add=o=>{this.interiorObjects.push(o);return o};
    const W=this.scale.width||720,H=this.scale.height||440;
    this.cameras.main.setBounds(0,0,W,H);this.cameras.main.centerOn(W/2,H/2);this.cameras.main.setScroll(0,0);
-   add(this.add.rectangle(W/2,H/2,W,H,0x172b24));
-   add(this.add.rectangle(W/2,H/2,W-28,H-28,0xe8d9bd).setStrokeStyle(8,0x78563b));
-   add(this.add.rectangle(W/2,Math.max(54,H*.14),W-42,Math.max(58,H*.17),0x5b4538));
-   add(this.add.rectangle(W/2,Math.max(54,H*.14),W-60,Math.max(44,H*.13),0x243c30));
-   add(this.add.text(W/2,Math.max(54,H*.14),shop.icon+'  '+shop.name.toUpperCase(),{fontFamily:'Georgia',fontSize:Math.max(19,Math.min(27,W*.035))+'px',color:'#ffe8b5',stroke:'#241d18',strokeThickness:5}).setOrigin(.5));
-   add(this.add.text(W/2,H*.29,'Добро пожаловать! Осмотри витрины и выбери то, что нравится.',{fontFamily:'Georgia',fontSize:Math.max(12,Math.min(16,W*.02))+'px',color:'#493a2a'}).setOrigin(.5));
-   // Индивидуальная атмосфера бутика: обои, полки, подсветка, прилавок и витрины.
-   add(this.add.rectangle(W/2,H*.48,W-70,H*.49,0xd8c5a5).setStrokeStyle(2,0xb99a69));
-   // декоративные панели и тёплые бра по бокам
-   [W*.12,W*.88].forEach(x=>{
-    add(this.add.rectangle(x,H*.43,5,H*.34,0x9a7447));
-    add(this.add.circle(x,H*.27,9,0xffdf91).setStrokeStyle(2,0x9a7447));
+   const palettes={
+    jewelry:{wall:0x18352d,accent:0xd8b76f,deep:0x10251f,glow:0xffe5a0},
+    beauty:{wall:0x3b2835,accent:0xe7b9a6,deep:0x251a29,glow:0xffd6c6},
+    clothes:{wall:0x26394a,accent:0xd5b77b,deep:0x182633,glow:0xffe3ad},
+    bags:{wall:0x3a2c25,accent:0xd6ad76,deep:0x251c19,glow:0xffdfa3},
+    shoes:{wall:0x29343d,accent:0xc9b28a,deep:0x1b242b,glow:0xffe2b0}
+   };
+   const pal=palettes[id]||palettes.jewelry;
+   add(this.add.rectangle(W/2,H/2,W,H,pal.deep));
+   add(this.add.rectangle(W/2,H*.43,W-24,H*.70,pal.wall).setStrokeStyle(5,pal.accent));
+   add(this.add.rectangle(W/2,H*.82,W-24,H*.25,0x8a6748).setStrokeStyle(3,0xe0c58b));
+   for(let i=0;i<12;i++)add(this.add.rectangle(W/2,H*.70+i*H*.014,W-36,1,0xffffff,.10));
+   add(this.add.rectangle(W/2,H*.105,W*.78,54,pal.deep).setStrokeStyle(2,pal.accent));
+   add(this.add.rectangle(W/2,H*.105,W*.75,45,pal.wall).setStrokeStyle(1,0xf3d99b));
+   add(this.add.text(W/2,H*.105,shop.icon+'  '+shop.name.toUpperCase(),{fontFamily:'Georgia',fontSize:Math.max(18,Math.min(26,W*.034))+'px',fontStyle:'bold',color:'#fff0c8',stroke:'#251b17',strokeThickness:4}).setOrigin(.5));
+   add(this.add.text(W/2,H*.205,'КОЛЛЕКЦИЯ • НОВЫЙ СЕЗОН • ВЫБИРАЙ С СЕРДЦЕМ',{fontFamily:'Arial',fontSize:'9px',letterSpacing:2,color:'#e9d4ad'}).setOrigin(.5));
+   [W*.10,W*.90].forEach(x=>{
+    add(this.add.rectangle(x,H*.34,8,55,pal.accent));
+    add(this.add.circle(x,H*.29,13,pal.glow,.20));
+    add(this.add.circle(x,H*.29,5,pal.glow).setStrokeStyle(2,pal.accent));
    });
-   // центральная надпись и короткое приглашение
-   add(this.add.text(W/2,H*.29,'Выбери то, от чего загорятся глаза ✨',{fontFamily:'Georgia',fontSize:'15px',color:'#62472e'}).setOrigin(.5));
+   [W*.18,W*.82].forEach(x=>add(this.add.rectangle(x,H*.50,3,H*.42,pal.accent,.65)));
+   add(this.add.text(W/2,H*.255,'Выбери то, от чего загорятся глаза ✨',{fontFamily:'Georgia',fontSize:'14px',fontStyle:'italic',color:'#f8e7c8'}).setOrigin(.5));
    const products={
     jewelry:[['💍','Кольца'],['✨','Серьги'],['📿','Цепочки']],
     beauty:[['🌹','Парфюм'],['🫧','Уход'],['💄','Косметика']],
     clothes:[['👗','Платья'],['🧥','Верхняя одежда'],['🧶','Трикотаж']],
     bags:[['👜','Сумки'],['👛','Кошельки'],['🎀','Аксессуары']],
     shoes:[['👢','Сапоги'],['👟','Кроссовки'],['👠','Туфли']]
-   }[id];
-   // задняя стена с тремя отдельными подсвеченными нишами
+   }[id]||[['✨','Коллекция'],['🎁','Подарки'],['💛','Избранное']];
    products.forEach((item,i)=>{
-    const x=W*(.22+i*.28),cy=H*.57,cardW=Math.min(W*.235,178);
-    add(this.add.rectangle(x,cy-3,cardW+16,H*.39,0x6d5038).setStrokeStyle(3,0xb18b56));
-    add(this.add.rectangle(x,cy-11,cardW,H*.34,0x18382c).setStrokeStyle(3,0xe3c78a));
-    add(this.add.rectangle(x,cy+H*.105,cardW,H*.045,0xd7b77c));
-    // световые точки и тонкая рамка
-    add(this.add.rectangle(x,cy-H*.13,cardW-12,2,0xffe6a5));
-    const card=add(this.add.container(x,cy-12,[
-     this.add.text(0,-20,item[0],{fontSize:Math.max(38,Math.min(53,W*.065))+'px'}).setOrigin(.5),
-     this.add.text(0,30,item[1],{fontFamily:'Georgia',fontSize:Math.max(13,Math.min(17,W*.022))+'px',color:'#fff0ca',stroke:'#17251c',strokeThickness:2}).setOrigin(.5)
+    const x=W*(.22+i*.28),top=H*.34,cardW=Math.min(W*.235,176),cardH=H*.36;
+    add(this.add.rectangle(x,top+cardH*.49,cardW+20,cardH+18,0x120f0d,.35));
+    add(this.add.rectangle(x,top+cardH*.48,cardW+12,cardH+12,pal.accent).setStrokeStyle(2,pal.accent));
+    add(this.add.rectangle(x,top+cardH*.48,cardW,cardH,pal.deep).setStrokeStyle(2,0xf4dfad));
+    add(this.add.rectangle(x,top+cardH*.14,cardW-12,3,pal.glow,.95));
+    add(this.add.circle(x,top+cardH*.39,Math.min(36,W*.05),pal.glow,.10));
+    add(this.add.rectangle(x,top+cardH*.79,cardW-18,10,pal.accent));
+    add(this.add.rectangle(x,top+cardH*.83,cardW-30,5,0x4a3023));
+    const card=add(this.add.container(x,top+cardH*.46,[
+     this.add.text(0,-25,item[0],{fontSize:Math.max(39,Math.min(55,W*.07))+'px'}).setOrigin(.5),
+     this.add.text(0,23,item[1],{fontFamily:'Georgia',fontSize:Math.max(14,Math.min(17,W*.023))+'px',fontStyle:'bold',color:'#fff0ca',stroke:'#17251c',strokeThickness:3}).setOrigin(.5),
+     this.add.text(0,49,'ПОСМОТРЕТЬ',{fontFamily:'Arial',fontSize:'9px',letterSpacing:1,color:'#e7c98c'}).setOrigin(.5)
     ]));
-    card.setSize(cardW-12,H*.27).setInteractive({useHandCursor:true});
-    card.on('pointerover',()=>{card.setScale(1.07);});
-    card.on('pointerout',()=>card.setScale(1));
+    card.setSize(cardW-8,cardH-8).setInteractive({useHandCursor:true});
+    card.on('pointerover',()=>card.setScale(1.055));card.on('pointerout',()=>card.setScale(1));
     card.on('pointerdown',()=>{
-     const key=id+'_'+i;
-     if(!state.picks.includes(key))state.picks.push(key);
-     state.score[id]=(state.score[id]||0)+3;
-     add(this.add.text(x,H*.79,'✓ Добавлено в находки',{fontFamily:'Arial',fontSize:'12px',color:'#254b31',backgroundColor:'#f7e7b8',padding:{x:8,y:5}}).setOrigin(.5));
+     const key=id+'_'+i;if(!state.picks.includes(key))state.picks.push(key);state.score[id]=(state.score[id]||0)+3;
+     add(this.add.text(x,H*.765,'✓ ДОБАВЛЕНО В НАХОДКИ',{fontFamily:'Arial',fontSize:'10px',color:'#254b31',backgroundColor:'#f7e7b8',padding:{x:9,y:6}}).setOrigin(.5));
      document.getElementById('townCollectionItems').textContent=state.picks.map(k=>{
       const [cat,n]=k.split('_');const names={jewelry:['Кольца','Серьги','Цепочки'],beauty:['Парфюм','Уход','Косметика'],clothes:['Платья','Верхняя одежда','Трикотаж'],bags:['Сумки','Кошельки','Аксессуары'],shoes:['Сапоги','Кроссовки','Туфли']};return (townShops.find(v=>v.id===cat)?.icon||'✦')+' '+names[cat][Number(n)];
-     }).join(' · ');
-     townToast('Ты добавила «'+item[1]+'» в свои находки ✨');
+     }).join(' · ');townToast('Ты добавила «'+item[1]+'» в свои находки ✨');
     });
    });
-   // бархатный прилавок на переднем плане и декоративные подарочные коробочки
-   add(this.add.rectangle(W/2,H*.79,W*.78,18,0x765039).setStrokeStyle(2,0xe2c17d));
-   add(this.add.rectangle(W/2,H*.82,W*.74,9,0x3b2a20));
-   add(this.add.text(W/2,H*.865,'Нажми на витрину, чтобы добавить находку в свою коллекцию',{fontFamily:'Georgia',fontSize:'13px',color:'#59452f'}).setOrigin(.5));
+   add(this.add.rectangle(W/2,H*.755,W*.82,17,0x4b3024).setStrokeStyle(2,pal.accent));
+   add(this.add.rectangle(W/2,H*.785,W*.78,10,0x251a16));
+   [W*.18,W*.82].forEach(x=>{add(this.add.rectangle(x,H*.72,25,30,0x6d4a34).setStrokeStyle(1,pal.accent));add(this.add.text(x,H*.70,'✦',{fontSize:'17px',color:'#ffe7a7'}).setOrigin(.5));});
+   add(this.add.text(W/2,H*.85,'Нажми на витрину, чтобы добавить находку в свою коллекцию',{fontFamily:'Georgia',fontSize:'12px',color:'#f5e4c5'}).setOrigin(.5));
    const exit=add(this.add.container(W/2,H*.92,[
     this.add.rectangle(0,0,Math.min(250,W*.42),46,0x294b37).setStrokeStyle(2,0xe7c985),
     this.add.text(0,0,'← Вернуться на улицу',{fontFamily:'Georgia',fontSize:'17px',color:'#fff0ca'}).setOrigin(.5)
@@ -709,18 +715,18 @@ function initPhaserTown(){
    if(!(vx||vy))this.player.setFrame(({down:0,up:4,left:8,right:12})[dir]);
    this.player.setDepth(this.player.y+100);
    const moving=!!(vx||vy);
-   const facing=this.lastDir||'down';
-   const offsets={down:{x:0,y:-66},up:{x:0,y:66},left:{x:66,y:0},right:{x:-66,y:0}};
-   const off=offsets[facing];
-   const followX=Phaser.Math.Clamp(this.player.x+off.x,42,1078);
-   const followY=Phaser.Math.Clamp(this.player.y+off.y,285,700);
-   const pugDistance=Phaser.Math.Distance.Between(this.pug.x,this.pug.y,followX,followY);
-   if(pugDistance>210){this.pug.setPosition(followX,followY)}
-   else {const followStep=moving?0.14:0.08;this.pug.x=Phaser.Math.Linear(this.pug.x,followX,followStep);this.pug.y=Phaser.Math.Linear(this.pug.y,followY,followStep)}
+   // Бодя самостоятельно гуляет и играет в своей части площади; за Женей не следует.
+   if(!this.pugRoamUntil || this.time.now>this.pugRoamUntil){
+    const roamX=Phaser.Math.Clamp(this.pug.x+Phaser.Math.Between(-115,115),300,1010);
+    const roamY=Phaser.Math.Clamp(this.pug.y+Phaser.Math.Between(-75,75),330,690);
+    const dx=roamX-this.pug.x,dy=roamY-this.pug.y;
+    const pugDir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');
+    this.pug.lastDir=pugDir;this.pug.play('bodya_'+pugDir,true);
+    this.tweens.add({targets:this.pug,x:roamX,y:roamY,duration:Phaser.Math.Between(1800,3200),ease:'Sine.InOut',
+     onComplete:()=>{this.pug.anims.stop();this.pug.setFrame(({down:0,up:4,left:8,right:12})[this.pug.lastDir||'down']);}});
+    this.pugRoamUntil=this.time.now+Phaser.Math.Between(3500,5500);
+   }
    this.pug.setDepth(this.pug.y+99);
-   const pugDir=moving?facing:(this.pug.lastDir||facing);this.pug.lastDir=pugDir;
-   if(vx||vy){this.pug.play('bodya_'+pugDir,true)}
-   else {this.pug.anims.stop();this.pug.setFrame(({down:0,up:4,left:8,right:12})[pugDir]);}
    const px=this.player.x,py=this.player.y;
    townPugNear=Phaser.Math.Distance.Between(px,py,this.pug.x,this.pug.y)<82;
    townNear=townShops.map(sh=>({id:sh.id,d:Phaser.Math.Distance.Between(px,py,sh.interactionX,sh.interactionY)})).sort((a,b)=>a.d-b.d)[0];
