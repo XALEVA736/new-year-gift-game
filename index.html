@@ -275,6 +275,51 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 .rhythm-row button{width:54px;height:52px}
 .quest-success{padding:12px;color:#ffe6a9;line-height:1.8;font-size:16px}
 
+
+/* Mobile usability: readable game UI and no iOS text-selection callouts */
+#level1, #level1 .phaser-frame, #level1 .town-controls,
+#level1 .town-controls *, #level1 button, #level1 .town-toast,
+#level1 .game-hud {
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+#level1 button, #level1 .town-controls button {
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+}
+#level1 .town-controls button {
+  min-width:48px;
+  min-height:48px;
+  font-size:20px;
+}
+#level1 .town-action {
+  min-height:54px;
+  font-size:15px;
+  line-height:1.25;
+}
+#level1 .game-hud {font-size:14px;line-height:1.45}
+#level1 .town-toast {
+  white-space:normal;
+  max-width:92%;
+  width:max-content;
+  font-size:14px;
+  line-height:1.4;
+}
+#level1 .town-help {font-size:14px!important;line-height:1.5}
+#level1 .town-collection {font-size:14px;line-height:1.5}
+@media(max-width:520px) {
+  #level1 h2 {font-size:25px;line-height:1.2}
+  #level1 > p {font-size:17px;line-height:1.5}
+  #level1 .game-hud {font-size:14px;gap:10px}
+  #level1 .town-controls {gap:12px;align-items:center}
+  #level1 .dpad {grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,48px);gap:5px}
+  #level1 .dpad button {font-size:21px;border-radius:12px}
+  #level1 .town-action {min-width:120px;padding:12px 10px;font-size:14px}
+  #level1 .town-toast {font-size:14px;padding:10px 14px}
+  #level1 .town-help {font-size:14px!important}
+}
+
 </style></head>
 <body><div id="snowbg"></div><main>
 <header><span>Зимнее приключение</span><div class="seal">✦</div><span>Для Жени</span></header>
@@ -603,6 +648,10 @@ function initPhaserTown(){
    this.cursors=this.input.keyboard.createCursorKeys();this.keys=this.input.keyboard.addKeys('W,A,S,D,E');
    this.input.keyboard.on('keydown-E',()=>townInteract());
    // mobile directional buttons use the same movement state
+   document.querySelectorAll('#level1 button, #level1 .phaser-frame').forEach(el=>{
+    el.addEventListener('contextmenu',e=>e.preventDefault());
+    el.addEventListener('selectstart',e=>e.preventDefault());
+   });
    document.querySelectorAll('.dpad button').forEach(btn=>{
     const d=btn.dataset.dir;const down=e=>{e.preventDefault();townKeys[d]=true},up=e=>{e.preventDefault();townKeys[d]=false};
     btn.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,up));
