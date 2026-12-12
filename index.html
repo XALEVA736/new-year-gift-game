@@ -277,12 +277,17 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 
 
 /* Mobile usability: readable game UI and no iOS text-selection callouts */
-#level1, #level1 .phaser-frame, #level1 .town-controls,
-#level1 .town-controls *, #level1 button, #level1 .town-toast,
-#level1 .game-hud {
-  -webkit-user-select:none;
-  user-select:none;
-  -webkit-touch-callout:none;
+#level1, #level1 *, #level1 .phaser-frame, #level1 .town-controls,
+#level1 button, #level1 .town-toast, #level1 .game-hud {
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+#level1 .dpad, #level1 .dpad button {
+  touch-action:none !important;
+  -webkit-user-select:none !important;
+  user-select:none !important;
 }
 #level1 button, #level1 .town-controls button {
   -webkit-tap-highlight-color:transparent;
@@ -586,7 +591,7 @@ function initPhaserTown(){
    signLabels.forEach(({x,text})=>{
     const plate=this.add.rectangle(x,104,196,34,0x10291f,.94).setDepth(30);
     plate.setStrokeStyle(2,0xe8cc8b,1);
-    this.add.text(x,104,text,{fontFamily:'Georgia',fontSize:text.length>14?'11px':'13px',fontStyle:'bold',color:'#ffe8b5',align:'center',stroke:'#07150f',strokeThickness:2,wordWrap:{width:182}}).setOrigin(.5).setDepth(31);
+    this.add.text(x,104,text,{fontFamily:'Georgia',fontSize:text.length>14?'15px':'17px',fontStyle:'bold',color:'#ffe8b5',align:'center',stroke:'#07150f',strokeThickness:2,wordWrap:{width:182}}).setOrigin(.5).setDepth(31);
    });
    this.blockers=this.physics.add.staticGroup();
    // Фасады магазинов: физическая граница не даёт персонажу проходить сквозь витрины.
@@ -623,7 +628,7 @@ function initPhaserTown(){
    const hintWidth=250;
    const hintBg=this.add.rectangle(0,0,hintWidth,58,0x10291f,.98).setStrokeStyle(2,0xe8cc8b,1);
    const hintText=this.add.text(0,0,'🐶 Привет! Я Бодя. Я пришёл тебе помочь!',{
-    fontFamily:'Georgia',fontSize:'12px',fontStyle:'bold',color:'#fff0ca',
+    fontFamily:'Georgia',fontSize:'16px',fontStyle:'bold',color:'#fff0ca',
     align:'center',wordWrap:{width:hintWidth-20},lineSpacing:2
    }).setOrigin(.5);
    this.pugHint.add([hintBg,hintText]);
@@ -652,12 +657,16 @@ function initPhaserTown(){
     el.addEventListener('contextmenu',e=>e.preventDefault());
     el.addEventListener('selectstart',e=>e.preventDefault());
    });
-   document.querySelectorAll('.dpad button').forEach(btn=>{
-    const d=btn.dataset.dir;const down=e=>{e.preventDefault();townKeys[d]=true},up=e=>{e.preventDefault();townKeys[d]=false};
-    btn.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,up));
+   document.querySelectorAll('#level1 .dpad button').forEach(btn=>{
+    const d=btn.dataset.dir;
+    const down=e=>{e.preventDefault();e.stopPropagation();try{btn.setPointerCapture(e.pointerId)}catch(_){}townKeys[d]=true};
+    const up=e=>{if(e){e.preventDefault();e.stopPropagation()}townKeys[d]=false};
+    btn.addEventListener('pointerdown',down,{passive:false});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,up,{passive:false}));
+    btn.addEventListener('contextmenu',e=>e.preventDefault());
    });
-   this.add.text(20,20,'ЗИМНИЙ ГОРОД ЖЕЛАНИЙ',{fontFamily:'Georgia',fontSize:'16px',color:'#fff0cb',backgroundColor:'#14271ecc',padding:{x:12,y:8}}).setScrollFactor(0).setDepth(2000);
-   this.add.text(20,58,'WASD / ← ↑ ↓ →   •   E — взаимодействие',{fontFamily:'Arial',fontSize:'12px',color:'#fff7e8',backgroundColor:'#14271eaa',padding:{x:9,y:6}}).setScrollFactor(0).setDepth(2000);
+   this.add.text(20,20,'ЗИМНИЙ ГОРОД ЖЕЛАНИЙ',{fontFamily:'Georgia',fontSize:'21px',color:'#fff0cb',backgroundColor:'#14271ecc',padding:{x:12,y:8}}).setScrollFactor(0).setDepth(2000);
+   this.add.text(20,58,'WASD / ← ↑ ↓ →   •   E — взаимодействие',{fontFamily:'Arial',fontSize:'16px',color:'#fff7e8',backgroundColor:'#14271eaa',padding:{x:9,y:6}}).setScrollFactor(0).setDepth(2000);
    // small animated snowflakes drawn as game objects
    this.flakes=Array.from({length:70},()=>this.add.circle(Phaser.Math.Between(0,W),Phaser.Math.Between(0,H),Phaser.Math.Between(1,3),0xffffff,.8).setDepth(1500));
   }
@@ -850,11 +859,15 @@ function chooseTownShop(id){
 }
 function closeTownModal(){document.getElementById('townModal').style.display='none'}
 function townSetDir(dir,on){townKeys[dir]=on}
-document.querySelectorAll('.dpad button').forEach(b=>{
+document.querySelectorAll('#level1 .dpad button').forEach(b=>{
  const dir=b.dataset.dir;
- b.addEventListener('pointerdown',e=>{e.preventDefault();townSetDir(dir,true)});
- ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>townSetDir(dir,false)));
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId)}catch(_){}townSetDir(dir,true)},{passive:false});
+ const release=e=>{if(e){e.preventDefault();e.stopPropagation()}townSetDir(dir,false)};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release,{passive:false}));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
 });
+document.addEventListener('pointerup',()=>Object.keys(townKeys).forEach(k=>townKeys[k]=false),{passive:true});
+document.addEventListener('pointercancel',()=>Object.keys(townKeys).forEach(k=>townKeys[k]=false),{passive:true});
 
 window.addEventListener('blur',()=>Object.keys(townKeys).forEach(k=>townKeys[k]=false));
 function startRun(){show('level1',12);setTimeout(initPhaserTown,80)}
