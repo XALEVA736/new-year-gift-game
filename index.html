@@ -432,7 +432,7 @@ const townQuestOrder=['jewelry','beauty','clothes','bags','shoes'];
 const townUnlocked=new Set();
 let activeQuestShop=null;
 const townQuestNames={
- jewelry:{title:'Ювелирная лавка',task:'Найди две одинаковые пары украшений. Бодя перепутал витрины!',game:'memory'},
+ jewelry:{title:'Ювелирная лавка',task:'Найди все одинаковые пары украшений. Бодя перепутал витрины!',game:'memory'},
  beauty:{title:'Дом ароматов',task:'Поймай 10 волшебных снежинок, пока они не растаяли!',game:'snow'},
  clothes:{title:'Бутик одежды',task:'Собери три части образа, которые подходят друг другу.',game:'outfit'},
  bags:{title:'Лавка аксессуаров',task:'Найди три золотые звёздочки среди подарков.',game:'treasure'},
@@ -470,10 +470,10 @@ function startBodiaQuest(id){
  openTownDialog('🐶','Задание Боди',q.task,[['Отмена',closeTownModal]]);
  const area=townMiniArea();area.innerHTML='';
  if(q.game==='memory'){
-  const symbols=['💍','✨'];let deck=[...symbols,...symbols].sort(()=>Math.random()-.5),first=null,lock=false,matches=0;
+  const symbols=['💍','✨','💎','🌙','👑','📿'];let deck=[...symbols,...symbols].sort(()=>Math.random()-.5),first=null,lock=false,matches=0;
   const grid=document.createElement('div');grid.className='quest-grid memory-grid';area.appendChild(grid);
-  deck.forEach((sym,i)=>{const b=document.createElement('button');b.className='quest-tile';b.textContent='?';b.onclick=()=>{if(lock||b.classList.contains('matched')||b===first)return;b.textContent=sym;b.classList.add('revealed');if(!first){first=b;return}if(first.textContent===sym){first.classList.add('matched');b.classList.add('matched');first=null;if(++matches===2)townQuestComplete(id)}else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';prev.classList.remove('revealed');b.classList.remove('revealed');lock=false},650)}};grid.appendChild(b)});
-  area.insertAdjacentHTML('afterbegin','<small>Открой карточки и найди 2 одинаковые пары.</small>');
+  deck.forEach((sym,i)=>{const b=document.createElement('button');b.className='quest-tile';b.textContent='?';b.onclick=()=>{if(lock||b.classList.contains('matched')||b===first)return;b.textContent=sym;b.classList.add('revealed');if(!first){first=b;return}if(first.textContent===sym){first.classList.add('matched');b.classList.add('matched');first=null;if(++matches===6)townQuestComplete(id)}else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';prev.classList.remove('revealed');b.classList.remove('revealed');lock=false},650)}};grid.appendChild(b)});
+  area.insertAdjacentHTML('afterbegin','<small>Открой карточки и найди все одинаковые пары.</small>');
  }else if(q.game==='snow'){
   let count=0;const status=document.createElement('strong');status.textContent='Поймано: 0 / 10';area.appendChild(status);
   const grid=document.createElement('div');grid.className='quest-grid snow-grid';area.appendChild(grid);
@@ -573,6 +573,15 @@ function initPhaserTown(){
    this.pug=this.add.sprite(625,395,'bodya',0).setScale(.43).setOrigin(.5,.88).setDepth(999);
    this.pug.play('bodya_down');
    this.tweens.add({targets:this.pug,y:'+=3',duration:850,yoyo:true,repeat:-1,ease:'Sine.inOut'});
+   // Постоянная реплика Боди над ним: объясняет, что делать в лавках.
+   this.pugHint=this.add.container(this.pug.x,this.pug.y-112).setDepth(1400);
+   const hintWidth=250;
+   const hintBg=this.add.rectangle(0,0,hintWidth,58,0x10291f,.98).setStrokeStyle(2,0xe8cc8b,1);
+   const hintText=this.add.text(0,0,'🐶 Заходи в магазин и выбери из трёх товаров тот, который тебе нравится больше всего!',{
+    fontFamily:'Georgia',fontSize:'12px',fontStyle:'bold',color:'#fff0ca',
+    align:'center',wordWrap:{width:hintWidth-20},lineSpacing:2
+   }).setOrigin(.5);
+   this.pugHint.add([hintBg,hintText]);
    // Бодя — спутник: он не имеет физической коллизии и никогда не блокирует Женю.
    this.cameras.main.setBounds(0,0,W,H);this.cameras.main.startFollow(this.player,true,.10,.10);this.cameras.main.setZoom(Math.min(this.scale.width/720,.90));
    this.cursors=this.input.keyboard.createCursorKeys();this.keys=this.input.keyboard.addKeys('W,A,S,D,E');
@@ -682,16 +691,6 @@ function initPhaserTown(){
    exit.setSize(Math.min(250,W*.42),46).setInteractive({useHandCursor:true});
    exit.on('pointerdown',()=>this.leaveShopInterior());
 
-   // Подсказка от Боди при каждом первом входе в магазин.
-   const tip=this.add.container(W/2,H*.17).setDepth(2000);
-   const tipW=Math.min(W-36,560);
-   const tipBg=this.add.rectangle(0,0,tipW,76,0x10291f,.97).setStrokeStyle(2,0xe8cc8b,1);
-   const tipText=this.add.text(0,0,
-    '🐶 Бодя подсказывает: выбери из трёх именно тот товар, который ты хотела бы получить! Нажми на его витрину — и он попадёт в твою коллекцию.',
-    {fontFamily:'Georgia',fontSize:W<500?'13px':'16px',fontStyle:'bold',color:'#fff0ca',align:'center',wordWrap:{width:tipW-28},lineSpacing:4}
-   ).setOrigin(.5);
-   tip.add([tipBg,tipText]);
-   this.tweens.add({targets:tip,alpha:0,delay:5200,duration:700,onComplete:()=>tip.destroy()});
   }
   hugBodia(){
    if(!this.pug||!this.player)return;
@@ -757,6 +756,7 @@ function initPhaserTown(){
     });
    }
    this.pug.setDepth(this.pug.y+99);
+   if(this.pugHint)this.pugHint.setPosition(this.pug.x,this.pug.y-112).setDepth(this.pug.y+180);
    const px=this.player.x,py=this.player.y;
    townPugNear=Phaser.Math.Distance.Between(px,py,this.pug.x,this.pug.y)<82;
    townNear=townShops.map(sh=>({id:sh.id,d:Phaser.Math.Distance.Between(px,py,sh.interactionX,sh.interactionY)})).sort((a,b)=>a.d-b.d)[0];
