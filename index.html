@@ -249,6 +249,14 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  .town-controls{display:flex}
 }
 
+
+.phaser-frame{height:440px;aspect-ratio:16/9;min-height:300px;background:#a9c4c1;overflow:hidden;position:relative;border:2px solid #d9bd7c;border-radius:18px}
+#phaserTown{position:absolute;inset:0;width:100%;height:100%}
+#phaserTown canvas{display:block;width:100%!important;height:100%!important}
+.phaser-frame .town-toast{z-index:8}
+.phaser-frame .town-modal{z-index:20}
+@media(max-width:520px){.phaser-frame{height:380px;min-height:340px;aspect-ratio:auto}.town-controls{display:flex}}
+
 </style></head>
 <body><div id="snowbg"></div><main>
 <header><span>Зимнее приключение</span><div class="seal">✦</div><span>Для Жени</span></header>
@@ -281,21 +289,18 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  <h2>Добро пожаловать в Северный городок</h2>
  <p>Перед тобой Зимний город желаний. Загляни в витрины, которые притягивают взгляд, и собери три места, с которых начнётся твоя история.</p>
  <div class="game-hud"><span id="townObjective">✦ Найди магазинчики</span><span id="townCount">0 / 3 находки</span></div>
- <div class="town-frame">
-  <canvas id="townCanvas" width="640" height="420" aria-hidden="true"></canvas>
-  <div class="town-hotspots" aria-label="Магазины Зимнего города">
-   <button class="town-spot spot-jewelry" onclick="townOpenShop('jewelry')" aria-label="Ювелирная лавка"><span>✧</span><small>Украшения</small></button>
-   <button class="town-spot spot-beauty" onclick="townOpenShop('beauty')" aria-label="Дом ароматов"><span>❀</span><small>Ароматы</small></button>
-   <button class="town-spot spot-clothes" onclick="townOpenShop('clothes')" aria-label="Бутик одежды"><span>♧</span><small>Одежда</small></button>
-   <button class="town-spot spot-bags" onclick="townOpenShop('bags')" aria-label="Лавка сумок"><span>◇</span><small>Сумки</small></button>
-   <button class="town-spot spot-shoes" onclick="townOpenShop('shoes')" aria-label="Обувная мастерская"><span>✦</span><small>Обувь</small></button>
+ <div class="town-frame phaser-frame">
+  <div id="phaserTown" aria-label="Игровой мир Зимнего города"></div>
+  <div class="town-toast" id="townToast">Женя, добро пожаловать! Исследуй город и найди Бодю.</div>
+  <div class="town-modal" id="townModal" style="display:none">
+   <div class="town-modal-card">
+    <div class="town-modal-icon" id="townModalIcon">🐶</div>
+    <div class="eyebrow">Зимний город желаний</div>
+    <h2 id="townModalTitle">Бодя</h2>
+    <p id="townModalText"></p>
+    <div class="town-modal-actions" id="townModalActions"></div>
+   </div>
   </div>
-  <div class="town-snow-overlay" aria-hidden="true"></div>
-  <div class="town-pug" id="townPug" title="Бодя">🐶</div>
-  <div class="town-hero" id="townHero" aria-label="Женя, героиня игры">
-   <span class="hero-shadow"></span><span class="hero-body">🧥</span><span class="hero-head">👩🏻</span><span class="hero-scarf">🧣</span>
-  </div>
-  <div class="town-toast" id="townToast">Женя, исследуй город! Используй стрелки или WASD.</div>
  </div>
  <div class="town-controls">
   <div class="dpad" aria-label="Управление персонажем">
@@ -304,21 +309,11 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
    <button data-dir="down" aria-label="Вниз">▼</button>
    <button data-dir="right" aria-label="Вправо">▶</button>
   </div>
-  <button class="town-action" id="townInteract" onclick="townInteract()">Осмотреть</button>
+  <button class="town-action" id="townInteract" onclick="townInteract()">Поговорить / Осмотреть</button>
  </div>
- <p class="town-help">Управление: WASD или стрелки. На телефоне — кнопки ниже. Подойди к светящейся витрине и нажми «Осмотреть» или E.</p>
+ <p class="town-help">Компьютер: WASD или стрелки. Телефон: кнопки управления. Подойди к Боде или магазину и нажми E.</p>
  <div class="town-collection" id="townCollection"><span>Твоя коллекция:</span><span id="townCollectionItems">Пока пуста</span></div>
  <button class="btn" id="level1next" disabled onclick="startDiscovery()">Продолжить приключение</button>
- <div class="town-modal" id="townModal" style="display:none">
-  <div class="town-modal-card">
-   <div class="town-modal-icon" id="townModalIcon">💍</div>
-   <div class="eyebrow">Маленькая лавка желаний</div>
-   <h2 id="townModalTitle">Ювелирная лавка</h2>
-   <p id="townModalText">Что тебе хотелось бы рассмотреть?</p>
-   <div class="town-modal-actions" id="townModalActions"></div>
-   <button class="btn ghost" onclick="closeTownModal()">Вернуться на улицу</button>
-  </div>
- </div>
 </section>
 
 <section class="scene" id="level2">
@@ -390,6 +385,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  <div class="signature">А больше всего я хочу, чтобы в новом году твои глаза сияли так же ярко, как сейчас сияют эти огоньки. С любовью, твой Даниил ❤️</div>
 </section>
 <footer>СОЗДАНО С ЛЮБОВЬЮ · ДЛЯ МОЕЙ ЖЕНИ</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
 <script>
 const state={score:{jewelry:0,beauty:0,clothes:0,bags:0,shoes:0},wear:{},shop:[],selected:null,picks:[]};
 const gifts={
@@ -402,165 +398,164 @@ const gifts={
 function show(id,p){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('bar').style.width=p+'%';window.scrollTo({top:0,behavior:'smooth'})}
 function openGiftLetter(){const box=document.getElementById('giftBox');if(box.classList.contains('open'))return;box.classList.add('open');document.getElementById('boxHint').textContent='Для тебя, моя Женя ❤️';setTimeout(()=>{document.getElementById('loveLetter').classList.add('show');document.getElementById('beginAdventure').style.display='block';},520)}
 
-/* --- Северный городок: небольшая пиксельная RPG --- */
-const townCanvas=document.getElementById('townCanvas');
-const townCtx=townCanvas.getContext('2d');
-townCtx.imageSmoothingEnabled=false;
-const townPlayer={x:320,y:345,dir:'up',step:0};
-const townKeys={up:false,down:false,left:false,right:false};
-let townLast=0,townSnow=[],townNear=null,townVisited=[],townFrame=0;
-const townShops=[
- {id:'jewelry',x:82,y:82,w:104,h:84,icon:'💍',name:'Ювелирная лавка',title:'Украшения',desc:'Кольца, серьги, цепочки и браслеты.',color:'#a64d55'},
- {id:'beauty',x:222,y:58,w:104,h:84,icon:'🌹',name:'Дом ароматов',title:'Парфюм и красота',desc:'Парфюм, косметика и уход.',color:'#8b679c'},
- {id:'clothes',x:432,y:76,w:104,h:84,icon:'🧥',name:'Бутик одежды',title:'Одежда',desc:'Платья, комплекты и уютные вещи.',color:'#537c9c'},
- {id:'bags',x:80,y:246,w:104,h:84,icon:'👜',name:'Лавка аксессуаров',title:'Сумки и аксессуары',desc:'Сумки, кошельки и детали образа.',color:'#b27a45'},
- {id:'shoes',x:445,y:246,w:104,h:84,icon:'👢',name:'Обувная мастерская',title:'Обувь',desc:'Сапоги, ботинки, кроссовки и туфли.',color:'#66865b'}
-];
-const townPal={snow:'#dce8e6',shadow:'#a8c4c7',path:'#b69b78',path2:'#cdb493',dark:'#203b3b',window:'#ffe6a1',tree:'#244d3d',tree2:'#32634b'};
-function townRect(x,y,w,h,c){townCtx.fillStyle=c;townCtx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-function townText(t,x,y,size=12,color='#fff0ce'){townCtx.fillStyle=color;townCtx.font=`bold ${size}px monospace`;townCtx.textAlign='center';townCtx.fillText(t,x,y)}
-function townDrawTree(x,y,s=1){
- townRect(x-5*s,y+19*s,10*s,13*s,'#674a35');
- townRect(x-17*s,y+7*s,34*s,8*s,'#1b4435');townRect(x-13*s,y-2*s,26*s,10*s,'#285b43');townRect(x-8*s,y-11*s,16*s,10*s,'#36704e');
- townRect(x-14*s,y+5*s,6*s,3*s,'#dce9e2');townRect(x+7*s,y-4*s,6*s,3*s,'#dce9e2');
- townRect(x-2*s,y-7*s,4*s,4*s,'#f4d995');
-}
-function townDrawShop(s){
- const {x,y,w,h,color}=s;
- townRect(x-5,y+h-7,w+10,10,'#83999a');
- townRect(x,y+20,w,h-20,'#d9c8a4');townRect(x+5,y+25,w-10,h-27,'#6b6254');
- townRect(x-5,y+14,w+10,13,color);townRect(x-2,y+11,w+4,5,'#f2d99a');
- for(let i=0;i<4;i++){townRect(x+3+i*25,y+27,23,7,'#f1d99a');townRect(x+3+i*25,y+34,23,12,'#ffe8b0')}
- townRect(x+12,y+52,30,28,'#594c43');townRect(x+17,y+57,20,23,'#6a9b91');
- townRect(x+60,y+49,27,31,'#3b5449');townRect(x+64,y+53,19,23,'#f2d58d');
- townRect(x+w/2-2,y+52,4,28,'#d2ad6b');
- townText(s.icon,x+w/2,y+8,18);townText(s.title,x+w/2,y+h+10,10,'#fff1d0');
-}
-function townDrawPlayer(){
- const x=Math.round(townPlayer.x),y=Math.round(townPlayer.y),bob=Math.floor(townPlayer.step)%2;
- townRect(x-8,y+12,16,4,'#718f8b');
- townRect(x-7,y-10+bob,14,13,'#e8bd8e');townRect(x-8,y-14+bob,16,7,'#563a35');
- townRect(x-8,y+3,16,13,'#9d3540');townRect(x-10,y+5,4,10,'#f0c99d');townRect(x+6,y+5,4,10,'#f0c99d');
- townRect(x-7,y+16,5,7,'#4b3540');townRect(x+2,y+16,5,7,'#4b3540');
- townRect(x-9,y-15+bob,18,3,'#f3d99b');townRect(x+5,y-7+bob,2,2,'#49352d');
-}
-function townDraw(){
- const c=townCtx;c.clearRect(0,0,640,420);
- const hero=document.getElementById('townHero');
- if(hero){hero.style.left=(townPlayer.x/640*100)+'%';hero.style.top=(townPlayer.y/420*100)+'%';
-  hero.classList.toggle('walking',!!(townKeys.up||townKeys.down||townKeys.left||townKeys.right));
-  hero.style.transform='translate(-50%,-50%)'+(townPlayer.dir==='left'?' scaleX(-1)':'');}
 
- townRect(0,0,640,420,'#b9d2d1');
- townRect(0,0,640,420,'#d8e5df');
- // snow-covered ground and winding path
- townRect(0,185,640,70,'#c5d8d4');townRect(0,195,640,52,'#b8cfc9');
- townRect(240,0,105,420,'#c2d5d0');townRect(255,0,75,420,'#b9cec8');
- townRect(0,178,640,18,'#dce8e2');townRect(0,250,640,12,'#dce8e2');
- // path stones
- for(let i=0;i<14;i++){let px=(i*53+townFrame*.25)%660;townRect(px,207+(i%3)*12,22,7,i%2?'#d5c2a3':'#c4ae8d')}
- // trees, fences and lamp posts
- [[25,40],[195,42],[380,45],[590,45],[25,365],[205,360],[390,365],[600,365],[185,185],[455,190]].forEach((p,i)=>townDrawTree(p[0],p[1],i%3===0?1.15:.9));
- for(let x=15;x<630;x+=35){townRect(x,174,4,12,'#80674d');townRect(x-2,171,8,4,'#e6d5b8')}
- [[200,205],[420,205],[350,345],[30,250],[610,250]].forEach(([x,y])=>{townRect(x-3,y,6,25,'#6c5847');townRect(x-8,y-5,16,8,'#59483e');townRect(x-5,y-3,10,4,'#ffe6a2')});
- townShops.forEach(townDrawShop);
- // drifting snow specks
- townSnow.forEach(f=>{townRect(f.x,f.y,f.s,f.s,'#ffffffb8');f.y+=f.v;if(f.y>420){f.y=-5;f.x=Math.random()*640}});
- townDrawPlayer();
- // proximity marker
- townNear=townShops.map(s=>({s,d:Math.hypot((s.x+s.w/2)-townPlayer.x,(s.y+s.h+20)-townPlayer.y)})).sort((a,b)=>a.d-b.d)[0];
- const can=townNear&&townNear.d<88;
- const pugEl=document.getElementById('townPug');
- const pugX=365,pugY=319;
- townPugNear=Math.hypot(pugX-townPlayer.x,pugY-townPlayer.y)<72;
- pugEl.classList.toggle('nearby',townPugNear);
- const action=document.getElementById('townInteract');
- action.disabled=!(can||townPugNear);
- action.textContent=townPugNear?'Поговорить со Бодей':(can?'Осмотреть '+townNear.s.title:'Подойди к персонажу или витрине');
- if(townPugNear)document.getElementById('townObjective').textContent=bodiaQuestState===0?'✦ Бодя хочет с тобой поговорить':'✦ Поговори со Бодей';
- else if(can)document.getElementById('townObjective').textContent='✦ Рядом: '+townNear.s.name;
- else document.getElementById('townObjective').textContent=bodiaQuestState===1?'✦ Найди витрину и вернись к Боде':'✦ Исследуй городок';
- townFrame++;
+/* --- Phaser 3: настоящий игровой мир с камерой, коллизиями и зданиями --- */
+let phaserGame=null, phaserScene=null, townNear=null, townPugNear=false;
+const townKeys={up:false,down:false,left:false,right:false};
+const townShops=[
+ {id:'jewelry',x:180,y:150,w:150,h:118,icon:'💍',name:'Ювелирная лавка',title:'Украшения',desc:'Кольца, серьги, цепочки и браслеты.'},
+ {id:'beauty',x:480,y:150,w:150,h:118,icon:'🌹',name:'Дом ароматов',title:'Парфюм и красота',desc:'Парфюм, косметика и уход.'},
+ {id:'clothes',x:780,y:150,w:150,h:118,icon:'🧥',name:'Бутик одежды',title:'Одежда',desc:'Платья, комплекты и уютные вещи.'},
+ {id:'bags',x:180,y:650,w:150,h:118,icon:'👜',name:'Лавка аксессуаров',title:'Сумки и аксессуары',desc:'Сумки, кошельки и детали образа.'},
+ {id:'shoes',x:780,y:650,w:150,h:118,icon:'👢',name:'Обувная мастерская',title:'Обувь',desc:'Сапоги, ботинки, кроссовки и туфли.'}
+];
+let bodiaQuestState=0;
+function townToast(t){const el=document.getElementById('townToast');if(el){el.textContent=t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+function openTownDialog(icon,title,message,buttons){
+ document.getElementById('townModalIcon').textContent=icon;
+ document.getElementById('townModalTitle').textContent=title;
+ document.getElementById('townModalText').textContent=message;
+ const actions=document.getElementById('townModalActions');actions.innerHTML='';
+ buttons.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;actions.appendChild(b)});
+ document.getElementById('townModal').style.display='grid';
 }
-function townLoop(ts){
- const dt=Math.min((ts-townLast)/16.67||1,2);townLast=ts;
- if(document.getElementById('level1').classList.contains('active')&&!document.getElementById('townModal').style.display.includes('grid')){
-  let dx=(townKeys.right?1:0)-(townKeys.left?1:0),dy=(townKeys.down?1:0)-(townKeys.up?1:0);
-  if(dx||dy){let l=Math.hypot(dx,dy);townPlayer.x=Math.max(18,Math.min(622,townPlayer.x+dx/l*2.1*dt));townPlayer.y=Math.max(25,Math.min(398,townPlayer.y+dy/l*2.1*dt));townPlayer.dir=dx<0?'left':dx>0?'right':dy<0?'up':'down';townPlayer.step+=.18*dt}
-  townDraw();
- }
- requestAnimationFrame(townLoop);
-}
-function townToast(t){const el=document.getElementById('townToast');el.textContent=t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
-let bodiaQuestState=0; // 0 — not met, 1 — find a shop, 2 — quest complete
-let townPugNear=false;
+function closeTownModal(){document.getElementById('townModal').style.display='none'}
 function bodiaTalk(){
  if(!townPugNear){townToast('Подойди поближе к Боде 🐶');return}
- const icon=document.getElementById('townModalIcon');
- const title=document.getElementById('townModalTitle');
- const copy=document.getElementById('townModalText');
- const actions=document.getElementById('townModalActions');
- actions.innerHTML='';
- icon.textContent='🐶';
- title.textContent='Бодя';
- let message='';
- let primary='';
  if(bodiaQuestState===0){
-  message='Гав-гав! Привет, Женя. Я Бодя, твой знакомый мопс! Я тут главный по весёлым приключениям. Здесь спрятаны желания, которые загораются только тогда, когда находишь что-то по-настоящему своё. Давай начнём с маленького приключения? Загляни в любую витрину и возвращайся ко мне.';
-  primary='Начать задание';
+  openTownDialog('🐶','Бодя','Гав-гав! Женя, это я, Бодя! Я знаю все тайные уголки этого города. Загляни в любую лавку, которая тебе понравится, а потом возвращайся ко мне!',[
+   ['Начать задание',()=>{bodiaQuestState=1;closeTownModal();townToast('Задание Боди: выбери любую лавку и вернись!')}],
+   ['Обнять Бодю ❤️',()=>{closeTownModal();townToast('Бодя радостно виляет хвостом и прыгает от счастья!')}]
+  ]);
+ }else if(bodiaQuestState===1&&state.shop.length===0){
+  openTownDialog('🐶','Бодя','Сначала выбери одну лавку! Не спеши — выбирай то, что тебе самой интересно.',[['Хорошо!',closeTownModal]]);
  }else if(bodiaQuestState===1){
-  if(state.shop.length===0){
-   message='Гав!  Осмотрись вокруг и выбери одну витрину, которая тебе понравится. Не торопись — пусть первой будет та, что притянула взгляд.';
-   primary='Понятно!';
-  }else{
-   message='Ты нашла свою первую витрину! ✨ Я чувствую, что город начинает открывать тебе свои секреты. Держи маленькую звёздочку удачи и продолжай исследование.';
-   primary='Получить звёздочку';
-  }
+  openTownDialog('🐶','Бодя','Ура! Ты нашла первую лавку! Я знал, что у тебя отличный вкус. Лови волшебную звёздочку и продолжай прогулку!',[
+   ['Получить звёздочку ✨',()=>{bodiaQuestState=2;closeTownModal();townToast('Задание выполнено! Бодя подарил тебе звёздочку ✨')}]
+  ]);
  }else{
-  message='Ты отлично справилась с первым заданием! Теперь город открыт для тебя. Выбирай витрины, которые тебе интересны, а я буду рядом, если понадобится подсказка. Гав!  🐶';
-  primary='Продолжить прогулку';
+  openTownDialog('🐶','Бодя','Гав! Я буду рядом, пока ты исследуешь город. Впереди ещё много красивых мест и маленьких секретов!',[['Погладить Бодю',()=>{closeTownModal();townToast('Бодя довольно жмурится ❤️')}],['Продолжить',closeTownModal]]);
  }
- const yes=document.createElement('button');
- yes.innerHTML='<span>✨</span>'+primary;
- yes.onclick=()=>{
-  if(bodiaQuestState===0){bodiaQuestState=1;townToast('Задание Боди: выбери одну витрину и вернись к ней!');}
-  else if(bodiaQuestState===1&&state.shop.length>0){bodiaQuestState=2;townToast('Задание выполнено! Бодя дарит тебе звёздочку ✨');}
-  closeTownModal();
- };
- actions.appendChild(yes);
- const later=document.createElement('button');later.innerHTML='<span>🐶</span>Позже';later.onclick=closeTownModal;actions.appendChild(later);
- copy.textContent=message;
- document.getElementById('townModal').style.display='grid';
 }
-document.getElementById('townPug').addEventListener('click',bodiaTalk);
-
-
 function townOpenShop(id){
- const s=townShops.find(x=>x.id===id); if(!s)return;
- if(state.shop.includes(id)){townToast('Эта витрина уже в твоей коллекции ❤️');return}
- document.getElementById('townModalIcon').textContent=s.icon;
- document.getElementById('townModalTitle').textContent=s.name;
- document.getElementById('townModalText').textContent=s.desc+' Хочешь добавить эту витрину в свою коллекцию желаний?';
- const actions=document.getElementById('townModalActions');actions.innerHTML='';
- const b=document.createElement('button');b.innerHTML='<span>'+s.icon+'</span>Да, заглянуть';b.onclick=()=>chooseTownShop(id);actions.appendChild(b);
- const later=document.createElement('button');later.innerHTML='<span>✨</span>Пока пройду мимо';later.onclick=closeTownModal;actions.appendChild(later);
- if(state.shop.length>=3){b.disabled=true;document.getElementById('townModalText').textContent='Ты уже выбрала три витрины. Продолжай приключение.'}
- document.getElementById('townModal').style.display='grid';
+ const shop=townShops.find(x=>x.id===id);if(!shop)return;
+ if(state.shop.includes(id)){townToast('Ты уже заглянула сюда ❤️');return}
+ openTownDialog(shop.icon,shop.name,shop.desc+' Хочешь заглянуть внутрь?',[
+  ['Войти в магазин',()=>chooseTownShop(id)],
+  ['Пока пройти мимо',closeTownModal]
+ ]);
 }
-
 function townInteract(){
  if(townPugNear){bodiaTalk();return}
- if(!townNear||townNear.d>=88)return;
- const s=townNear.s;
- if(state.shop.includes(s.id)){townToast('Ты уже заглянула сюда ❤️');return}
- document.getElementById('townModalIcon').textContent=s.icon;
- document.getElementById('townModalTitle').textContent=s.name;
- document.getElementById('townModalText').textContent=s.desc+' Хочешь добавить эту витрину в свою коллекцию желаний?';
- const actions=document.getElementById('townModalActions');actions.innerHTML='';
- const b=document.createElement('button');b.innerHTML='<span>'+s.icon+'</span>Да, заглянуть';b.onclick=()=>chooseTownShop(s.id);actions.appendChild(b);
- const later=document.createElement('button');later.innerHTML='<span>✨</span>Пока пройду мимо';later.onclick=closeTownModal;actions.appendChild(later);
- if(state.shop.length>=3){b.disabled=true;document.getElementById('townModalText').textContent='Ты уже выбрала три витрины. Можешь продолжить приключение или вернуться к своим находкам.'}
- document.getElementById('townModal').style.display='grid';
+ if(townNear){townOpenShop(townNear.id);return}
+ townToast('Подойди поближе к Боде или к одной из лавок.');
+}
+function initPhaserTown(){
+ if(phaserGame)return;
+ if(!window.Phaser){townToast('Не удалось загрузить игровой движок. Обнови страницу.');return}
+ class WinterTown extends Phaser.Scene{
+  constructor(){super('WinterTown')}
+  create(){
+   phaserScene=this;
+   const W=1120,H=900;
+   this.physics.world.setBounds(0,0,W,H);
+   this.add.rectangle(W/2,H/2,W,H,0x9bb9b8);
+   // snow-covered ground and broad winding streets
+   const g=this.add.graphics();
+   g.fillStyle(0xdce8e4,1);g.fillRoundedRect(0,330,W,235,45);g.fillRoundedRect(390,0,330,H,50);
+   g.fillStyle(0xc1d4d0,1);g.fillRoundedRect(0,365,W,165,38);g.fillRoundedRect(435,0,240,H,40);
+   g.lineStyle(3,0xeaf1eb,.55);
+   for(let x=0;x<W;x+=58){g.strokeCircle(x+20,445,5)}
+   // decorative trees and lamps, with physical blockers
+   this.blockers=this.physics.add.staticGroup();
+   const tree=(x,y)=>{const t=this.add.container(x,y);t.add([
+    this.add.rectangle(0,22,13,28,0x72533b),
+    this.add.triangle(0,-13,0,-55,-39,25,39,25,0x24513d),
+    this.add.triangle(0,-38,0,-82,-29,-5,29,-5,0x32664c),
+    this.add.circle(-14,-4,4,0xf1e5c7),this.add.circle(13,-28,4,0xf1e5c7)
+   ]);this.blockers.add(this.add.rectangle(x,y+5,38,38,0x000000,0).setOrigin(.5));this.physics.add.existing(this.blockers.getChildren().at(-1),true)};
+   [[45,60],[105,250],[350,80],[745,70],[1060,90],[45,820],[360,820],[740,820],[1060,790],[360,300],[740,600],[1030,400]].forEach(([x,y])=>tree(x,y));
+   const lamp=(x,y)=>{this.add.rectangle(x,y,7,42,0x554737);this.add.circle(x,y-25,12,0xffd98a).setStrokeStyle(3,0x6c5844);this.add.circle(x,y-25,24,0xffd98a,.10)};
+   [[380,300],[740,300],[380,600],[740,600],[555,720]].forEach(p=>lamp(...p));
+   // shops are separate buildings, not labels pasted onto a background
+   this.shopBodies=[];
+   townShops.forEach((sh,i)=>{
+    const colors=[0x914d55,0x866a9b,0x547d94,0xb17b48,0x66865d],col=colors[i];
+    const building=this.add.container(sh.x,sh.y);
+    building.add([
+     this.add.rectangle(0,58,sh.w+12,sh.h+12,0x718a86),
+     this.add.rectangle(0,50,sh.w,sh.h,0x604b40),
+     this.add.rectangle(0,0,sh.w+14,32,col),
+     this.add.triangle(0,-18,0,-48,-86,0,86,0,0x344d43),
+     this.add.rectangle(0,40,sh.w-22,43,0xffdf9c,.95),
+     this.add.rectangle(0,40,sh.w-34,32,0x273e3a),
+     this.add.text(0,-1,sh.icon+'  '+sh.title,{fontFamily:'Georgia',fontSize:'17px',color:'#fff0cb',fontStyle:'bold'}).setOrigin(.5),
+     this.add.text(0,40,'✦  ✦  ✦',{fontSize:'20px',color:'#ffe6a1'}).setOrigin(.5),
+     this.add.rectangle(-48,89,28,32,0x9b7350),this.add.rectangle(48,89,28,32,0x9b7350)
+    ]);
+    this.shopBodies.push({data:sh,body:this.add.zone(sh.x,sh.y+130,sh.w+70,100)});
+    this.physics.add.existing(this.shopBodies.at(-1).body,true);
+    this.blockers.add(this.add.rectangle(sh.x,sh.y+48,sh.w+8,sh.h+10,0x000000,0).setOrigin(.5));
+    this.physics.add.existing(this.blockers.getChildren().at(-1),true);
+   });
+   // festive centrepiece
+   this.add.circle(555,450,74,0x9babb0,.5).setStrokeStyle(5,0xe8d19b);
+   this.add.star(555,355,5,12,28,0xffdf8a);
+   for(let i=0;i<4;i++){this.add.triangle(555,385+i*34,0,-42,-50,24,50,24,[0x1c5941,0x246447,0x2d704e,0x367c55][i]).setDepth(2+i)}
+   for(let i=0;i<20;i++){const a=i*2.4;this.add.circle(555+Math.cos(a)*i*2,380+i*8,3,0xffdf8a).setDepth(8)}
+   // snowfall
+   // characters are drawn as layered game objects with idle/walk animation
+   this.player=this.add.container(555,730).setDepth(1000);
+   this.player.add([this.add.ellipse(0,22,34,12,0x263c3a,.35),this.add.rectangle(0,4,28,36,0xe7d3b3).setStrokeStyle(2,0x9b7754),this.add.circle(0,-20,14,0xf0c9a5),this.add.circle(0,-32,15,0x65483e),this.add.rectangle(0,-7,8,24,0x9b3540),this.add.rectangle(-8,25,8,12,0x51434a),this.add.rectangle(8,25,8,12,0x51434a)]);
+   this.playerBody=this.physics.add.existing(this.player);this.playerBody.body.setSize(24,28).setOffset(-12,-2).setCollideWorldBounds(true).setBounce(0);
+   this.physics.add.collider(this.player,this.blockers);
+   // Bodie the pug
+   this.pug=this.add.container(610,710).setDepth(999);
+   this.pug.add([this.add.ellipse(0,16,43,13,0x263c3a,.35),this.add.ellipse(0,0,36,29,0xc99b68),this.add.circle(0,-15,22,0xd5aa78),this.add.ellipse(-20,-25,12,20,0x49332d,-.2),this.add.ellipse(20,-25,12,20,0x49332d),this.add.circle(-8,-17,3,0x211b18),this.add.circle(8,-17,3,0x211b18),this.add.ellipse(0,-7,10,7,0x30211d),this.add.rectangle(0,9,31,8,0xa72e3b)]);
+   this.pug.add(this.add.text(0,-48,'Бодя',{fontFamily:'Georgia',fontSize:'14px',color:'#fff0c9',stroke:'#24352c',strokeThickness:4}).setOrigin(.5));
+   this.physics.add.existing(this.pug);this.pug.body.setCircle(24).setOffset(-24,-22).setImmovable(true);
+   this.physics.add.collider(this.player,this.pug);
+   this.cameras.main.setBounds(0,0,W,H);this.cameras.main.startFollow(this.player,true,.08,.08);this.cameras.main.setZoom(Math.min(this.scale.width/720,1.15));
+   this.cursors=this.input.keyboard.createCursorKeys();this.keys=this.input.keyboard.addKeys('W,A,S,D,E');
+   this.input.keyboard.on('keydown-E',()=>townInteract());
+   // mobile directional buttons use the same movement state
+   document.querySelectorAll('.dpad button').forEach(btn=>{
+    const d=btn.dataset.dir;const down=e=>{e.preventDefault();townKeys[d]=true},up=e=>{e.preventDefault();townKeys[d]=false};
+    btn.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,up));
+   });
+   this.add.text(20,20,'ЗИМНИЙ ГОРОД ЖЕЛАНИЙ',{fontFamily:'Georgia',fontSize:'16px',color:'#fff0cb',backgroundColor:'#14271ecc',padding:{x:12,y:8}}).setScrollFactor(0).setDepth(2000);
+   this.add.text(20,58,'WASD / ← ↑ ↓ →   •   E — взаимодействие',{fontFamily:'Arial',fontSize:'12px',color:'#fff7e8',backgroundColor:'#14271eaa',padding:{x:9,y:6}}).setScrollFactor(0).setDepth(2000);
+   this.add.text(W/2,130,'ЗИМНИЙ ГОРОД',{fontFamily:'Georgia',fontSize:'32px',color:'#fff0ca',stroke:'#314b3c',strokeThickness:6}).setOrigin(.5);
+   this.add.text(555,520,'ПЛОЩАДЬ ЖЕЛАНИЙ',{fontFamily:'Georgia',fontSize:'15px',color:'#fff0ca',stroke:'#314b3c',strokeThickness:4}).setOrigin(.5);
+   this.add.text(555,770,'Бодя ждёт тебя 🐾',{fontFamily:'Georgia',fontSize:'13px',color:'#fff0ca',stroke:'#314b3c',strokeThickness:4}).setOrigin(.5);
+   // small animated snowflakes drawn as game objects
+   this.flakes=Array.from({length:70},()=>this.add.circle(Phaser.Math.Between(0,W),Phaser.Math.Between(0,H),Phaser.Math.Between(1,3),0xffffff,.8).setDepth(1500));
+  }
+  update(){
+   const b=this.player.body,speed=185;
+   const left=this.cursors.left.isDown||this.keys.A.isDown||townKeys.left;
+   const right=this.cursors.right.isDown||this.keys.D.isDown||townKeys.right;
+   const up=this.cursors.up.isDown||this.keys.W.isDown||townKeys.up;
+   const down=this.cursors.down.isDown||this.keys.S.isDown||townKeys.down;
+   let vx=(right?1:0)-(left?1:0),vy=(down?1:0)-(up?1:0);
+   if(vx&&vy){vx*=.707;vy*=.707}
+   b.setVelocity(vx*speed,vy*speed);
+   this.player.y=this.player.y;this.player.setDepth(this.player.y+100);
+   this.pug.setDepth(this.pug.y+100);
+   this.pug.x=Phaser.Math.Linear(this.pug.x,this.player.x+48,0.025);
+   this.pug.y=Phaser.Math.Linear(this.pug.y,this.player.y+28,0.025);
+   this.pug.rotation=Math.sin(this.time.now/180)*.035;
+   this.flakes.forEach(f=>{f.y+=.7;if(f.y>900)f.y=-5});
+   const px=this.player.x,py=this.player.y;
+   townPugNear=Phaser.Math.Distance.Between(px,py,this.pug.x,this.pug.y)<82;
+   townNear=townShops.map(sh=>({id:sh.id,d:Phaser.Math.Distance.Between(px,py,sh.x,sh.y+130)})).sort((a,b)=>a.d-b.d)[0];
+   if(townPugNear){document.getElementById('townObjective').textContent='✦ Бодя рядом — поговори с ним';document.getElementById('townInteract').textContent='Поговорить с Бодей'}
+   else if(townNear&&townNear.d<125){document.getElementById('townObjective').textContent='✦ Рядом магазин';document.getElementById('townInteract').textContent='Осмотреть магазин'}
+   else{document.getElementById('townObjective').textContent='✦ Исследуй город и найди лавки';document.getElementById('townInteract').textContent='Подойди к объекту'}
+   document.getElementById('townInteract').disabled=!(townPugNear||(townNear&&townNear.d<125));
+  }
+ }
+ phaserGame=new Phaser.Game({type:Phaser.AUTO,parent:'phaserTown',width:720,height:440,backgroundColor:'#a9c4c1',physics:{default:'arcade',arcade:{debug:false}},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[WinterTown]});
 }
 function chooseTownShop(pug){
  if(state.shop.length>=3&&!state.shop.includes(pug))return;
@@ -578,17 +573,9 @@ document.querySelectorAll('.dpad button').forEach(b=>{
  b.addEventListener('pointerdown',e=>{e.preventDefault();townSetDir(dir,true)});
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>townSetDir(dir,false)));
 });
-document.addEventListener('keydown',e=>{
- const k=e.key.toLowerCase(),map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
- if(map[k]&&document.getElementById('level1').classList.contains('active')){e.preventDefault();townSetDir(map[k],true)}
- if((k==='e'||k==='enter')&&document.getElementById('level1').classList.contains('active'))townInteract();
-});
-document.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(map[k])townSetDir(map[k],false)});
-window.addEventListener('blur',()=>Object.keys(townKeys).forEach(k=>townKeys[k]=false));
-for(let i=0;i<55;i++)townSnow.push({x:Math.random()*640,y:Math.random()*420,s:Math.random()<.25?3:2,v:.35+Math.random()*.9});
-requestAnimationFrame(townLoop);
 
-function startRun(){townPlayer.x=320;townPlayer.y=345;show('level1',12);townDraw()}
+window.addEventListener('blur',()=>Object.keys(townKeys).forEach(k=>townKeys[k]=false));
+function startRun(){show('level1',12);setTimeout(initPhaserTown,80)}
 const pugegoryNames={jewelry:'Украшения',beauty:'Парфюм и красота',clothes:'Одежда',bags:'Сумки и аксессуары',shoes:'Обувь'};
 const discoveryBank={
  jewelry:[['Что скорее выбрала бы для себя?',['Тонкое лаконичное украшение','Заметное украшение, которое притягивает взгляд']],['Что тебе ближе по металлу?',['Жёлтое золото','Белое золото или серебро']],['Какой акцент нравится?',['Гладкое, без камней','С камнями или необычной фактурой']]],
