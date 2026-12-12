@@ -313,6 +313,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  </div>
  <p class="town-help">Компьютер: WASD или стрелки. Телефон: кнопки управления. Подойди к Боде или магазину и нажми E.</p>
  <div class="town-collection" id="townCollection"><span>Твоя коллекция:</span><span id="townCollectionItems">Пока пуста</span></div>
+ <p class="town-help">Внутри магазина нажимай на витрины, чтобы собирать конкретные находки. Можно вернуться на улицу в любой момент.</p>
  <button class="btn" id="level1next" disabled onclick="startDiscovery()">Продолжить приключение</button>
 </section>
 
@@ -439,7 +440,7 @@ function bodiaTalk(){
 }
 function townOpenShop(id){
  const shop=townShops.find(x=>x.id===id);if(!shop)return;
- if(state.shop.includes(id)){townToast('Ты уже заглянула сюда ❤️');return}
+ if(state.shop.includes(id)){if(phaserScene)phaserScene.enterShopInterior(id);return}
  openTownDialog(shop.icon,shop.name,shop.desc+' Хочешь заглянуть внутрь?',[
   ['Войти в магазин',()=>chooseTownShop(id)],
   ['Пока пройти мимо',closeTownModal]
@@ -531,7 +532,71 @@ function initPhaserTown(){
    // small animated snowflakes drawn as game objects
    this.flakes=Array.from({length:70},()=>this.add.circle(Phaser.Math.Between(0,W),Phaser.Math.Between(0,H),Phaser.Math.Between(1,3),0xffffff,.8).setDepth(1500));
   }
+  enterShopInterior(id){
+   if(this.inShop)return;
+   const shop=townShops.find(x=>x.id===id);if(!shop)return;
+   this.inShop=true;this.currentShopId=id;
+   this.outsideObjects=this.children.list.slice();
+   this.outsideObjects.forEach(o=>o.setVisible(false));
+   this.cameras.main.stopFollow();
+   this.interiorObjects=[];
+   const add=o=>{this.interiorObjects.push(o);return o};
+   const W=720,H=440;
+   add(this.add.rectangle(W/2,H/2,W,H,0x172b24));
+   add(this.add.rectangle(W/2,H/2,W-34,H-34,0xe8d9bd).setStrokeStyle(8,0x78563b));
+   add(this.add.rectangle(W/2,68,W-50,72,0x5b4538));
+   add(this.add.rectangle(W/2,68,W-70,54,0x243c30));
+   add(this.add.text(W/2,66,shop.icon+'  '+shop.name.toUpperCase(),{fontFamily:'Georgia',fontSize:'25px',color:'#ffe8b5',stroke:'#241d18',strokeThickness:5}).setOrigin(.5));
+   add(this.add.text(W/2,112,'Добро пожаловать! Осмотри витрины и выбери то, что нравится.',{fontFamily:'Georgia',fontSize:'14px',color:'#493a2a'}).setOrigin(.5));
+   // Shelves and display counters
+   const products={
+    jewelry:[['💍','Кольца'],['✨','Серьги'],['📿','Цепочки']],
+    beauty:[['🌹','Парфюм'],['🫧','Уход'],['💄','Косметика']],
+    clothes:[['👗','Платья'],['🧥','Верхняя одежда'],['🧶','Трикотаж']],
+    bags:[['👜','Сумки'],['👛','Кошельки'],['🎀','Аксессуары']],
+    shoes:[['👢','Сапоги'],['👟','Кроссовки'],['👠','Туфли']]
+   }[id];
+   products.forEach((item,i)=>{
+    const x=145+i*215;
+    add(this.add.rectangle(x,255,174,150,0x9a7958).setStrokeStyle(3,0x6d4d35));
+    add(this.add.rectangle(x,210,160,86,0x243d31).setStrokeStyle(2,0xe5c98e));
+    const card=add(this.add.container(x,214,[
+     this.add.text(0,-9,item[0],{fontSize:'43px'}).setOrigin(.5),
+     this.add.text(0,35,item[1],{fontFamily:'Georgia',fontSize:'16px',color:'#fff0ca'}).setOrigin(.5)
+    ]));
+    card.setSize(154,82).setInteractive({useHandCursor:true});
+    card.on('pointerover',()=>card.setScale(1.06));
+    card.on('pointerout',()=>card.setScale(1));
+    card.on('pointerdown',()=>{
+     const key=id+'_'+i;
+     if(!state.picks.includes(key))state.picks.push(key);
+     state.score[id]=(state.score[id]||0)+3;
+     add(this.add.text(x,330,'✓ Добавлено в находки',{fontFamily:'Arial',fontSize:'12px',color:'#254b31',backgroundColor:'#f7e7b8',padding:{x:8,y:5}}).setOrigin(.5));
+     document.getElementById('townCollectionItems').textContent=state.picks.map(k=>{
+      const [cat,n]=k.split('_');const names={jewelry:['Кольца','Серьги','Цепочки'],beauty:['Парфюм','Уход','Косметика'],clothes:['Платья','Верхняя одежда','Трикотаж'],bags:['Сумки','Кошельки','Аксессуары'],shoes:['Сапоги','Кроссовки','Туфли']};return (townShops.find(v=>v.id===cat)?.icon||'✦')+' '+names[cat][Number(n)];
+     }).join(' · ');
+     townToast('Ты добавила «'+item[1]+'» в свои находки ✨');
+    });
+   });
+   add(this.add.text(W/2,355,'Нажми на понравившуюся витрину, чтобы добавить находку',{fontFamily:'Georgia',fontSize:'14px',color:'#59452f'}).setOrigin(.5));
+   const exit=add(this.add.container(W/2,398,[
+    this.add.rectangle(0,0,220,48,0x294b37).setStrokeStyle(2,0xe7c985),
+    this.add.text(0,0,'← Вернуться на улицу',{fontFamily:'Georgia',fontSize:'17px',color:'#fff0ca'}).setOrigin(.5)
+   ]));
+   exit.setSize(220,48).setInteractive({useHandCursor:true});
+   exit.on('pointerdown',()=>this.leaveShopInterior());
+  }
+  leaveShopInterior(){
+   if(!this.inShop)return;
+   this.interiorObjects.forEach(o=>o.destroy());
+   this.outsideObjects.forEach(o=>o.setVisible(true));
+   this.inShop=false;this.currentShopId=null;
+   this.cameras.main.startFollow(this.player,true,.08,.08);
+   this.cameras.main.setBounds(0,0,1120,900);
+   townToast('Ты снова на улице. Бодя ждёт тебя! 🐶');
+  }
   update(){
+   if(this.inShop)return;
    const b=this.player.body,speed=185;
    const left=this.cursors.left.isDown||this.keys.A.isDown||townKeys.left;
    const right=this.cursors.right.isDown||this.keys.D.isDown||townKeys.right;
@@ -557,14 +622,17 @@ function initPhaserTown(){
  }
  phaserGame=new Phaser.Game({type:Phaser.AUTO,parent:'phaserTown',width:720,height:440,backgroundColor:'#a9c4c1',physics:{default:'arcade',arcade:{debug:false}},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[WinterTown]});
 }
-function chooseTownShop(pug){
- if(state.shop.length>=3&&!state.shop.includes(pug))return;
- const s=townShops.find(x=>x.id===pug);if(!state.shop.includes(pug)){state.shop.push(pug);state.score[pug]+=5;townVisited.push(pug)}
+function chooseTownShop(id){
+ const shop=townShops.find(x=>x.id===id);if(!shop)return;
+ if(!state.shop.includes(id)){
+  if(state.shop.length>=3){townToast('Ты уже выбрала три любимых места.');closeTownModal();return}
+  state.shop.push(id);state.score[id]=(state.score[id]||0)+5;
+ }
  document.getElementById('townCount').textContent=state.shop.length+' / 3 находки';
- document.getElementById('townCollectionItems').textContent=state.shop.map(x=>townShops.find(s=>s.id===x).icon+' '+pugegoryNames[x]).join('  ·  ');
+ document.getElementById('townCollectionItems').textContent=state.shop.map(x=>townShops.find(v=>v.id===x).icon+' '+pugegoryNames[x]).join(' · ');
  document.getElementById('level1next').disabled=state.shop.length===0;
- townToast('В коллекцию добавлено: '+s.title+' ✨');
  closeTownModal();
+ if(phaserScene)phaserScene.enterShopInterior(id);
 }
 function closeTownModal(){document.getElementById('townModal').style.display='none'}
 function townSetDir(dir,on){townKeys[dir]=on}
