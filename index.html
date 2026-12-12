@@ -2,153 +2,270 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1915"><title>Секрет последней снежинки</title>
+<meta name="theme-color" content="#0a1712"><title>Зимнее приключение для Жени</title>
 <style>
-:root{--bg:#0b1915;--panel:#142820;--gold:#e8ca83;--cream:#fff5df;--muted:#c4cbbd;--line:#e8ca834d}
+:root{--bg:#0a1712;--gold:#efd18d;--cream:#fff6e5;--muted:#c5cebf;--line:#e9cb8050;--green:#234333;--panel:#14271e}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
-body{background:radial-gradient(ellipse at 50% -8%,#3c5c43 0,#172c22 42%,#08140f 100%);overflow-x:hidden}
-#snowbg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.bgflake{position:absolute;top:-20px;color:#fff9;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-main{position:relative;z-index:1;max-width:760px;margin:auto;padding:20px 17px 45px;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font:10px Arial;letter-spacing:2px;text-transform:uppercase}
-.seal{border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:19px}
-.progress{height:3px;background:#ffffff1c;margin:20px 0 28px;border-radius:9px;overflow:hidden}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#b48a49,var(--gold));transition:width .5s}
-.scene{display:none;animation:enter .45s ease}.scene.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.eyebrow{font:10px Arial;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-h1{font-size:clamp(38px,8vw,62px);font-weight:normal;line-height:1.02;margin:0 0 18px}h2{font-size:clamp(28px,6vw,40px);font-weight:normal;line-height:1.12;margin:0 0 15px}
-p{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 17px}.gold{color:var(--gold)}
-.panel{border:1px solid var(--line);border-radius:22px;padding:21px;background:linear-gradient(145deg,#203b2ded,#10231bed);box-shadow:0 18px 45px #0005;margin:19px 0}
-.btn{border:0;border-radius:999px;padding:16px 20px;width:100%;margin-top:12px;background:linear-gradient(135deg,#f2dda8,#c99e57);color:#1b241b;font:bold 14px Arial;cursor:pointer}
-.btn:disabled{opacity:.35;cursor:default}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--gold);font:10px Arial;letter-spacing:1.5px;margin-bottom:18px}
-.note{border-left:2px solid var(--gold);padding:5px 0 5px 13px;font-size:14px;font-style:italic;margin:20px 0;color:#d5d5c6}
-.hero-art{text-align:center;font-size:82px;padding:14px 0;text-shadow:0 12px 25px #0008}
-.signature{color:var(--gold);font-style:italic;margin-top:20px}
-.arena{height:300px;position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#335542,#10231b 72%);margin:18px 0;touch-action:manipulation}
-.arena:before{content:"";position:absolute;bottom:-45px;left:-5%;width:110%;height:95px;background:#e8f0df12;border-radius:50%}
-.snowflake{position:absolute;top:-35px;background:none;border:0;color:#fff7;font-size:30px;cursor:pointer;text-shadow:0 0 13px #fff;animation:drop linear forwards;padding:7px}
-@keyframes drop{to{transform:translateY(350px) rotate(240deg);opacity:.15}}
-.counter{text-align:center;color:var(--gold);font:12px Arial;letter-spacing:1px}
-.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0}
-.mem{aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#294737,#14271f);color:var(--gold);font-size:30px;cursor:pointer;box-shadow:0 7px 16px #0003;transition:.2s}
-.mem.open,.mem.done{background:linear-gradient(145deg,#ead8a7,#b38a4d);color:#1b291f;transform:rotateY(0)}
-.mem.done{opacity:.6;cursor:default}
-.style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:18px 0}
-.style-card{border:1px solid var(--line);border-radius:17px;background:#ffffff09;color:var(--cream);padding:17px 10px;cursor:pointer;text-align:center;min-height:115px}
-.style-card .icon{font-size:36px;display:block;margin-bottom:8px}.style-card b{font-weight:normal;color:var(--gold)}
-.style-card.chosen{background:#e8ca8320;border-color:var(--gold);box-shadow:0 0 0 2px #e8ca8330}
-.riddle{border:1px solid var(--line);background:#ffffff08;border-radius:17px;padding:18px;margin:15px 0}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.answer{border:1px solid #ffffff25;border-radius:13px;background:#ffffff08;color:var(--cream);padding:13px 10px;font:14px Georgia;cursor:pointer}
-.answer.correct{border-color:#a8d5a7;background:#a8d5a71c}.answer.wrong{border-color:#d99a9a;background:#d99a9a15}
-.result{border:1px solid var(--line);border-radius:18px;padding:18px;margin:13px 0;background:linear-gradient(145deg,#203b2d,#10231b);box-shadow:0 12px 28px #0004}
-.result .emoji{font-size:42px}.result h3{color:var(--gold);font-size:21px;font-weight:normal;margin:8px 0}.result p{font-size:14px;margin:0}
-.choiceBtn{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--cream);padding:13px;cursor:pointer}
-.choiceBtn.chosen{background:#e8ca8320;border-color:var(--gold)}
-footer{margin-top:auto;padding-top:42px;text-align:center;color:#829187;font:9px Arial;letter-spacing:2px}
-@media(max-width:420px){main{padding:17px 14px 35px}.panel{padding:17px}.memory-grid{gap:7px}.mem{font-size:26px}}
+body{background:radial-gradient(ellipse at 50% -10%,#496b4b 0,#1b3527 37%,#09140f 100%);overflow-x:hidden}
+#snowbg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.bgflake{position:absolute;top:-20px;color:#fff9;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:760px;margin:auto;min-height:100vh;padding:18px 16px 42px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:10px Arial;letter-spacing:2px;text-transform:uppercase}.seal{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px}
+.progress{height:4px;background:#ffffff20;border-radius:9px;margin:18px 0 26px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b28a4d,#ffe4a5);transition:width .45s}
+.scene{display:none;animation:in .4s ease}.scene.active{display:block}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font:10px Arial;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:13px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:7px 11px;color:var(--gold);font:10px Arial;letter-spacing:1.4px;margin-bottom:17px}
+h1{font-size:clamp(38px,8vw,60px);font-weight:normal;line-height:1.04;margin:0 0 17px}h2{font-size:clamp(27px,6vw,39px);font-weight:normal;line-height:1.12;margin:0 0 14px}
+p{font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 16px}.gold{color:var(--gold)}
+.panel{background:linear-gradient(145deg,#244331ed,#10231bed);border:1px solid var(--line);border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 17px 42px #0005}
+.hero{font-size:78px;text-align:center;padding:13px 0;text-shadow:0 10px 24px #0008}
+.btn{width:100%;border:0;border-radius:999px;padding:16px 18px;margin-top:11px;background:linear-gradient(135deg,#f6e1ad,#c99d55);color:#20261a;font:bold 14px Arial;cursor:pointer}.btn:disabled{opacity:.35;cursor:default}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.signature{font-style:italic;color:var(--gold);margin-top:20px}.note{font-size:14px;font-style:italic;border-left:2px solid var(--gold);padding:4px 0 4px 13px;margin:18px 0}
+.hud{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font:12px Arial;letter-spacing:1px;margin:12px 0}
+.playfield{height:330px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:radial-gradient(ellipse at 50% 100%,#34573c,#10251b 72%);touch-action:manipulation;box-shadow:inset 0 0 35px #0005}
+.target{position:absolute;border:0;background:transparent;font-size:34px;cursor:pointer;padding:7px;filter:drop-shadow(0 4px 8px #0008);animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.falling{animation:fallItem linear forwards}@keyframes fallItem{to{transform:translateY(370px) rotate(220deg);opacity:.15}}
+.lane{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.lane button{border:1px solid var(--line);border-radius:16px;background:#ffffff0b;color:var(--cream);padding:14px 5px;min-height:90px;font:14px Georgia;cursor:pointer}
+.lane button span{display:block;font-size:31px;margin-bottom:6px}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}
+.mem{aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#2b4a37,#14271e);color:var(--gold);font-size:29px;cursor:pointer;box-shadow:0 6px 15px #0004}
+.mem.up,.mem.matched{background:linear-gradient(145deg,#f2dda8,#bd9555);color:#1b2b20}.mem.matched{opacity:.58}
+.timerbar{height:7px;background:#ffffff20;border-radius:8px;overflow:hidden;margin:10px 0 16px}.timerbar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d4a45b,#f5dfa7)}
+.outfit{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0}
+.item{border:1px solid var(--line);border-radius:17px;background:#ffffff09;color:var(--cream);padding:14px 9px;cursor:pointer;text-align:center;min-height:112px}
+.item .ico{font-size:36px;display:block;margin-bottom:7px}.item strong{font-weight:normal;color:var(--gold);font-size:14px}
+.item.active{border-color:var(--gold);background:#e9cb8020;box-shadow:0 0 0 2px #e9cb8030}
+.doll{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#294632,#14261e);text-align:center;padding:15px;margin:15px 0}
+.doll .avatar{font-size:76px;line-height:1.3}.doll .accessories{font-size:31px;min-height:40px}
+.track{display:flex;gap:7px;justify-content:center;margin:10px 0}.dot{width:8px;height:8px;border-radius:50%;background:#ffffff30}.dot.on{background:var(--gold)}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:16px 0}
+.shopcard{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#294532,#13251d);color:var(--cream);padding:0;text-align:left;cursor:pointer}
+.shopcard .art{height:100px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle,#e9cb8024,transparent 65%)}
+.shopcard .txt{padding:0 12px 13px}.shopcard b{display:block;color:var(--gold);font-weight:normal;margin-bottom:5px}.shopcard small{color:var(--muted);font:11px Arial;line-height:1.4}
+.shopcard.picked{border-color:var(--gold);box-shadow:0 0 0 2px #e9cb8035}
+.result{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#244331,#10231c);padding:18px;margin:13px 0;box-shadow:0 10px 25px #0004}
+.result .ico{font-size:43px}.result h3{font-weight:normal;color:var(--gold);font-size:21px;margin:8px 0}.result p{font-size:14px;margin:0}
+footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px Arial;letter-spacing:2px}
+@media(max-width:420px){main{padding:16px 13px 34px}.playfield{height:300px}.lane{gap:7px}.lane button{font-size:12px;padding:10px 3px}.memory{gap:6px}.mem{font-size:25px}}
 </style></head>
 <body><div id="snowbg"></div><main>
-<header><span>Тайное новогоднее приключение</span><div class="seal">✦</div><span>Для Жени</span></header>
+<header><span>Зимнее приключение</span><div class="seal">✦</div><span>Для Жени</span></header>
 <div class="progress"><span id="bar"></span></div>
 
 <section class="scene active" id="intro">
- <div class="eyebrow">Личное послание от Даниила</div><h1>Моя Женя,<br><span class="gold">у меня есть тайна.</span></h1>
- <p>В одном заснеженном месте пропала последняя волшебная снежинка. Говорят, она исполняет одно самое заветное желание — но найти её может только тот, кто пройдёт несколько испытаний.</p>
- <p>Я подумал, что это приключение как раз для тебя. Готова отправиться со мной?</p>
- <div class="panel"><div class="hero-art">❄️</div><p style="text-align:center;margin:0">Никакой спешки. Просто игра, немного волшебства и мои послания тебе.</p></div>
- <button class="btn" onclick="show('forest',10)">Начать приключение</button><div class="signature">Твой Даниил ❤️</div>
+ <div class="eyebrow">Послание от Даниила</div><h1>Моя Женя,<br><span class="gold">добро пожаловать в зиму.</span></h1>
+ <p>Я приготовил для тебя целый маленький мир. В нём есть зимний праздник, весёлые испытания и секретные места, которые можно открыть только играя.</p>
+ <p>Никаких экзаменов и правильных ответов. Просто отдыхай, играй и выбирай то, что нравится именно тебе.</p>
+ <div class="panel"><div class="hero">🎠</div><p style="text-align:center;margin:0">Пять игровых этапов. Несколько сюрпризов. И одна маленькая тайна от меня.</p></div>
+ <button class="btn" onclick="startRun()">Войти в зимний мир</button><div class="signature">Твой Даниил ❤️</div>
 </section>
 
-<section class="scene" id="forest">
- <div class="tag">Глава I · Таинственный лес</div><h2>Поймай семь снежинок</h2>
- <p>Смотри внимательно! Снежинки появляются в разных местах. Нажимай на них, пока они не растаяли. Среди них спрятаны маленькие секреты.</p>
- <div class="counter" id="snowCount">ПОЙМАНО: 0 / 7</div>
- <div class="arena" id="arena"></div>
- <p class="note" id="forestNote">Лови снежинки пальцем или мышкой. У тебя получится, моя девочка!</p>
- <button class="btn" id="forestNext" disabled onclick="show('forestLetter',25)">Я нашла все снежинки</button>
+<section class="scene" id="level1">
+ <div class="tag">Уровень 1 · Площадь снежинок</div><h2>Поймай праздничные огоньки!</h2>
+ <p>На площади зажглись волшебные огоньки. Лови золотые звёзды и снежинки, но не трогай угольки — они испортят настроение празднику.</p>
+ <div class="hud"><span id="score1">ОЧКИ: 0 / 12</span><span id="time1">ВРЕМЯ: 25</span></div><div class="timerbar"><span id="timerbar1"></span></div>
+ <div class="playfield" id="field1"></div><p class="note" id="hint1">Нужно набрать 12 очков. Золотая звезда — 2 очка, снежинка — 1, уголь — минус 2.</p>
+ <button class="btn" id="level1next" disabled onclick="show('between1',20)">Продолжить</button>
 </section>
 
-<section class="scene" id="forestLetter">
- <div class="eyebrow">Послание в снежинке</div><div class="hero-art">💌</div><h2>Я так и знал, что ты справишься.</h2>
- <p>Моя Женя, если бы я мог, я бы сейчас укутал тебя в самое тёплое одеяло и принёс горячий чай. Но пока отправляю тебе это маленькое послание.</p>
- <p>Впереди ещё одно испытание. Будь внимательна — там всё решает память.</p>
- <div class="signature">Обнимаю, Даниил</div><button class="btn" onclick="startMemory()">Идём дальше</button>
+<section class="scene" id="between1">
+ <div class="hero">🕯️</div><div class="eyebrow">Тёплая остановка</div><h2>У тебя отлично получается!</h2>
+ <p>Я бы сейчас стоял рядом и болел за тебя. А пока держи маленькую передышку: впереди ярмарка, где всё переливается огнями.</p>
+ <div class="signature">Ты умничка. Даниил</div><button class="btn" onclick="startMemory()">Заглянуть на ярмарку</button>
 </section>
 
-<section class="scene" id="memory">
- <div class="tag">Глава II · Комната потерянных подарков</div><h2>Найди волшебные пары</h2>
- <p>За каждой плиткой спрятан символ. Открывай по две плитки и находи одинаковые. Постарайся открыть все пары.</p>
- <div class="counter" id="pairCount">НАЙДЕНО ПАР: 0 / 6</div><div class="memory-grid" id="memoryGrid"></div>
- <p class="note" id="memoryNote">Не торопись. Запоминай, где спрятались символы.</p>
- <button class="btn" id="memoryNext" disabled onclick="show('workshop',45)">Все пары найдены</button>
+<section class="scene" id="level2">
+ <div class="tag">Уровень 2 · Ярмарка огней</div><h2>Открой все парные подарки</h2>
+ <p>На ярмарке коробочки перепутались. Открывай по две и ищи одинаковые символы. С каждым совпадением гирлянда будет загораться ярче.</p>
+ <div class="hud"><span id="pairs">ПАРЫ: 0 / 8</span><span id="moves">ХОДЫ: 0</span></div>
+ <div class="memory" id="memory"></div><div class="track" id="lights"></div>
+ <p class="note" id="memnote">Постарайся запомнить расположение символов — так получится быстрее.</p>
+ <button class="btn" id="level2next" disabled onclick="show('between2',40)">Все подарки найдены</button>
 </section>
 
-<section class="scene" id="workshop">
- <div class="tag">Глава III · Волшебная мастерская</div><h2>Собери образ для зимнего бала</h2>
- <p>В мастерской перепутались волшебные вещи. Помоги выбрать детали образа. Здесь нет правильных ответов — мне просто интересно, какой стиль тебе ближе.</p>
- <div class="riddle"><div class="eyebrow">Шаг 1 · Украшение</div><div class="style-grid" id="style1">
-  <button class="style-card" onclick="stylePick(1,'jewelry',this)"><span class="icon">💎</span><b>Изящное сияние</b><p style="font-size:12px;margin:6px 0 0">Тонкое и нежное</p></button>
-  <button class="style-card" onclick="stylePick(1,'jewelryBold',this)"><span class="icon">✨</span><b>Заметный акцент</b><p style="font-size:12px;margin:6px 0 0">Яркое и эффектное</p></button>
- </div></div>
- <div class="riddle"><div class="eyebrow">Шаг 2 · Завершающая деталь</div><div class="style-grid" id="style2">
-  <button class="style-card" onclick="stylePick(2,'bag',this)"><span class="icon">👜</span><b>Элегантная сумочка</b><p style="font-size:12px;margin:6px 0 0">Красиво и практично</p></button>
-  <button class="style-card" onclick="stylePick(2,'shoes',this)"><span class="icon">👢</span><b>Та самая пара</b><p style="font-size:12px;margin:6px 0 0">Обувь задаёт настроение</p></button>
- </div></div>
- <div class="riddle"><div class="eyebrow">Шаг 3 · Настроение</div><div class="style-grid" id="style3">
-  <button class="style-card" onclick="stylePick(3,'beauty',this)"><span class="icon">🌹</span><b>Аромат и нежность</b><p style="font-size:12px;margin:6px 0 0">Люблю приятные детали</p></button>
-  <button class="style-card" onclick="stylePick(3,'clothes',this)"><span class="icon">🧥</span><b>Новый образ</b><p style="font-size:12px;margin:6px 0 0">Хочу обновить гардероб</p></button>
- </div></div>
- <button class="btn" id="workNext" disabled onclick="show('riddles',68)">Образ готов</button>
+<section class="scene" id="between2">
+ <div class="hero">🎀</div><div class="eyebrow">Записка на ленточке</div><h2>От меня — тебе.</h2>
+ <p>Моя Женя, мне нравится представлять, как ты улыбаешься, когда находишь что-то красивое. В следующей мастерской можно будет самой создать праздничный образ.</p>
+ <div class="signature">Не торопись, любимая. Твой Даниил ❤️</div><button class="btn" onclick="show('level3',45)">В мастерскую образов</button>
 </section>
 
-<section class="scene" id="riddles">
- <div class="tag">Глава IV · Загадка трёх ключей</div><h2>Открой секретную дверь</h2>
- <p>Перед тобой три замка. Реши загадки, чтобы собрать ключи. Не переживай, это лёгкие загадки 😉</p>
- <div class="riddle"><div class="eyebrow">Первый ключ</div><p style="color:var(--cream)">Зимой и летом одним цветом. Что это?</p><div class="answers" id="r1">
-  <button class="answer" onclick="riddle(1,false,this)">Снег</button><button class="answer" onclick="riddle(1,true,this)">Ёлка</button><button class="answer" onclick="riddle(1,false,this)">Сосулька</button><button class="answer" onclick="riddle(1,false,this)">Звезда</button>
- </div></div>
- <div class="riddle"><div class="eyebrow">Второй ключ</div><p style="color:var(--cream)">Без рук, без ног, а рисовать умеет. Кто это?</p><div class="answers" id="r2">
-  <button class="answer" onclick="riddle(2,false,this)">Мороз</button><button class="answer" onclick="riddle(2,true,this)">Мороз</button><button class="answer" onclick="riddle(2,false,this)">Ветер</button><button class="answer" onclick="riddle(2,false,this)">Снеговик</button>
- </div></div>
- <div class="riddle"><div class="eyebrow">Третий ключ</div><p style="color:var(--cream)">Что становится больше, если его перевернуть вверх ногами?</p><div class="answers" id="r3">
-  <button class="answer" onclick="riddle(3,false,this)">Подарок</button><button class="answer" onclick="riddle(3,true,this)">Число 6</button><button class="answer" onclick="riddle(3,false,this)">Снежинка</button><button class="answer" onclick="riddle(3,false,this)">Часы</button>
- </div></div>
- <p class="note" id="riddleNote">Каждый правильный ответ зажигает один ключ.</p>
- <button class="btn" id="riddleNext" disabled onclick="prepareFinal()">Открыть секретную дверь</button>
+<section class="scene" id="level3">
+ <div class="tag">Уровень 3 · Мастерская образов</div><h2>Создай свой зимний образ</h2>
+ <p>Собери комплект для волшебного вечера. Меняй детали, примеряй сочетания и оставь те, которые тебе нравятся.</p>
+ <div class="doll"><div class="avatar">👩🏻‍🦰</div><div class="accessories" id="acc">✨</div><div style="font-size:12px;color:var(--muted)">ТВОЙ ОБРАЗ</div></div>
+ <div class="eyebrow">Выбери украшение</div><div class="outfit" id="jewels">
+  <button class="item" onclick="wear('jewels','💎','jewelry',this)"><span class="ico">💎</span><strong>Кристальное сияние</strong></button>
+  <button class="item" onclick="wear('jewels','🌟','jewelry',this)"><span class="ico">🌟</span><strong>Золотой акцент</strong></button>
+  <button class="item" onclick="wear('jewels','🤍','jewelry',this)"><span class="ico">🤍</span><strong>Нежный минимализм</strong></button>
+  <button class="item" onclick="wear('jewels','🦋','jewelry',this)"><span class="ico">🦋</span><strong>Необычная деталь</strong></button>
+ </div>
+ <div class="eyebrow">Выбери дополнение к образу</div><div class="outfit" id="extras">
+  <button class="item" onclick="wear('extras','👜','bags',this)"><span class="ico">👜</span><strong>Элегантная сумка</strong></button>
+  <button class="item" onclick="wear('extras','👢','shoes',this)"><span class="ico">👢</span><strong>Красивая обувь</strong></button>
+  <button class="item" onclick="wear('extras','🌹','beauty',this)"><span class="ico">🌹</span><strong>Ароматный штрих</strong></button>
+  <button class="item" onclick="wear('extras','🧥','clothes',this)"><span class="ico">🧥</span><strong>Новая вещь</strong></button>
+ </div>
+ <button class="btn" id="level3next" disabled onclick="show('between3',62)">Мне нравится мой образ</button>
+</section>
+
+<section class="scene" id="between3">
+ <div class="hero">🌌</div><div class="eyebrow">Дорога к ледяному дворцу</div><h2>Ещё немного — и мы у цели.</h2>
+ <p>Ты уже прошла ярмарку и создала свой образ. А теперь отправимся на каток. Там нужно будет ловко провести фонарик по ледяному лабиринту.</p>
+ <div class="signature">Я в тебя верю. Даниил</div><button class="btn" onclick="startMaze()">На каток!</button>
+</section>
+
+<section class="scene" id="level4">
+ <div class="tag">Уровень 4 · Ледяной лабиринт</div><h2>Проведи огонёк к воротам</h2>
+ <p>Управляй фонариком кнопками. Собери три звёздочки по пути и доберись до сияющих ворот. Стены не пропускают!</p>
+ <div class="hud"><span id="starsMaze">ЗВЁЗДЫ: 0 / 3</span><span id="stepsMaze">ШАГИ: 0</span></div>
+ <div id="maze" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px;border:1px solid var(--line);border-radius:17px;background:#10241b;margin:15px 0"></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:240px;margin:12px auto">
+  <span></span><button class="btn" style="margin:0" onclick="move(0,-1)">↑</button><span></span>
+  <button class="btn" style="margin:0" onclick="move(-1,0)">←</button><button class="btn" style="margin:0" onclick="move(0,1)">↓</button><button class="btn" style="margin:0" onclick="move(1,0)">→</button>
+ </div>
+ <p class="note" id="mazeNote">Собери звёзды ⭐ и найди путь к воротам 🚪.</p>
+ <button class="btn" id="level4next" disabled onclick="show('between4',82)">Ворота открыты</button>
+</section>
+
+<section class="scene" id="between4">
+ <div class="hero">🎁</div><div class="eyebrow">Последняя остановка</div><h2>Перед финалом — маленькая ярмарка.</h2>
+ <p>Ты добралась до дворца! Внутри спрятаны красивые вещи. Посмотри на витрины и отметь две, которые тебе особенно нравятся. Это поможет мне лучше понять твой вкус.</p>
+ <div class="signature">Остался последний шаг. Твой Даниил ❤️</div><button class="btn" onclick="show('level5',88)">Открыть витрины</button>
+</section>
+
+<section class="scene" id="level5">
+ <div class="tag">Уровень 5 · Секретные витрины</div><h2>Две находки для тебя</h2>
+ <p>Выбери две витрины, к которым хочется подойти поближе. Можно выбирать сердцем — здесь не бывает неправильного ответа.</p>
+ <div class="hud"><span id="shopcount">ВЫБРАНО: 0 / 2</span><span>✨</span></div>
+ <div class="shop" id="shop">
+  <button class="shopcard" data-cat="jewelry" onclick="shopPick(this)"><div class="art">💍</div><div class="txt"><b>Ювелирная витрина</b><small>Кольца, серьги, цепочки и тонкие детали</small></div></button>
+  <button class="shopcard" data-cat="beauty" onclick="shopPick(this)"><div class="art">🌹</div><div class="txt"><b>Парфюмерная галерея</b><small>Ароматы, косметика и уходовые наборы</small></div></button>
+  <button class="shopcard" data-cat="clothes" onclick="shopPick(this)"><div class="art">🧥</div><div class="txt"><b>Модный бутик</b><small>Одежда и уютные обновки</small></div></button>
+  <button class="shopcard" data-cat="bags" onclick="shopPick(this)"><div class="art">👜</div><div class="txt"><b>Аксессуарная лавка</b><small>Сумки, кошельки и красивые мелочи</small></div></button>
+  <button class="shopcard" data-cat="shoes" onclick="shopPick(this)"><div class="art">👢</div><div class="txt"><b>Обувной салон</b><small>Элегантные и повседневные пары</small></div></button>
+ </div>
+ <button class="btn" id="level5next" disabled onclick="finishGame()">Завершить приключение</button>
+</section>
+
+
+<section class="scene" id="preferences">
+ <div class="tag">Тайная примерочная желаний</div>
+ <h2>А теперь — самое интересное.</h2>
+ <p>Я хочу понять не только, что тебе нравится, но и какую именно вещь ты бы выбрала. Отвечай так, как хочется. Это наши с тобой маленькие подсказки.</p>
+ <div class="hud"><span id="qprogress">ВОПРОС 1</span><span id="qcategory">ТВОИ ПРЕДПОЧТЕНИЯ</span></div>
+ <div class="progress" style="margin:10px 0 18px"><span id="qbar" style="width:0%"></span></div>
+ <div class="panel" id="questionPanel"></div>
+ <button class="btn" id="qnext" disabled onclick="nextPreference()">Дальше</button>
 </section>
 
 <section class="scene" id="final">
- <div class="eyebrow">Последняя снежинка найдена</div><div class="hero-art">🌟</div><h1>Моя Женя,<br><span class="gold">ты нашла её!</span></h1>
- <p>А теперь я раскрою маленькую тайну. Всё это приключение помогло мне лучше понять, что тебе нравится и о чём ты мечтаешь к Новому году.</p>
- <p>Я собрал для тебя три идеи. Посмотри и выбери ту, от которой внутри станет чуточку радостнее.</p>
+ <div class="eyebrow">Тайна зимнего дворца</div><div class="hero">🌟</div><h1>Моя Женя,<br><span class="gold">ты прошла весь путь!</span></h1>
+ <p>Спасибо, что отправилась со мной в это маленькое приключение. Теперь у меня есть несколько подсказок о том, что тебе нравится. Я собрал три идеи подарка — посмотри, какая ближе всего твоему сердцу.</p>
  <div id="results"></div>
- <p class="note">Это твоя подсказка мне, а не заказ и не покупка прямо сейчас. Я хочу успеть подготовить к Новому году именно то, что тебе хочется.</p>
+ <p class="note">Это твоя подсказка мне, а не заказ и не покупка прямо сейчас. Я хочу успеть подготовить к Новому году то, что тебе действительно хочется.</p>
  <button class="btn" onclick="sendChoice()">Отправить мой выбор Даниилу</button><button class="btn ghost" onclick="copyChoice()">Скопировать ответ</button>
- <div class="signature">Самое большое моё желание — видеть твою улыбку. Спасибо, что прошла это приключение со мной.<br><br>С любовью, твой Даниил ❤️</div>
+ <div class="signature">Самое большое моё желание — видеть твою улыбку. С любовью, твой Даниил ❤️</div>
 </section>
-<footer>СОЗДАНО С ЛЮБОВЬЮ · ДЛЯ МОЕЙ ЖЕНИ</footer>
-</main>
+<footer>СОЗДАНО С ЛЮБОВЬЮ · ДЛЯ МОЕЙ ЖЕНИ</footer></main>
 <script>
-const state={score:{jewelry:0,beauty:0,clothes:0,bags:0,shoes:0},styles:{},riddles:[],selected:null,picks:[]};
-const giftData={
+const state={score:{jewelry:0,beauty:0,clothes:0,bags:0,shoes:0},wear:{},shop:[],selected:null,picks:[]};
+const gifts={
  jewelry:[['💍','Изящное украшение','Нежное кольцо, цепочка или серьги — маленькая деталь, которая будет радовать каждый день.'],['✨','Украшение с характером','Эффектный акцент, который добавит образу особенное настроение.']],
- beauty:[['🌹','Любимый аромат','Парфюм, который сможет стать частью твоих красивых воспоминаний.'],['🫧','Красивый уходовый набор','Приятные средства для твоих маленьких ритуалов заботы о себе.']],
+ beauty:[['🌹','Любимый аромат','Парфюм, который сможет стать частью твоих красивых воспоминаний.'],['🫧','Красивый набор для ухода','Приятные средства для твоих маленьких ритуалов заботы о себе.']],
  clothes:[['🧥','Стильная обновка','Вещь, которая дополнит твой гардероб и будет часто выручать.'],['🧶','Уютная вещь','Мягкая и приятная обновка для комфорта и настроения.']],
- bags:[['👜','Элегантная сумка','Красивая и практичная вещь, которую легко вписать в любимые образы.'],['👛','Стильный аксессуар','Маленькая деталь, которая каждый день будет радовать.']],
+ bags:[['👜','Элегантная сумка','Красивая и практичная вещь для любимых образов.'],['👛','Стильный аксессуар','Маленькая деталь, которая каждый день будет радовать.']],
  shoes:[['👢','Красивая пара обуви','Та самая пара, которую хочется надеть сразу, как только увидишь.'],['👟','Удобная повседневная пара','Комфортная обувь, которую захочется носить часто.']]
 };
-function show(id,pct){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('bar').style.width=pct+'%';window.scrollTo({top:0,behavior:'smooth'})}
-function catchSnow(){let n=0,arena=document.getElementById('arena');arena.innerHTML='';const spawn=()=>{if(n>=7)return;let f=document.createElement('button');f.className='snowflake';f.textContent=['❄','✧','❅'][Math.floor(Math.random()*3)];f.style.left=(5+Math.random()*82)+'%';f.style.animationDuration=(3.5+Math.random()*2)+'s';arena.appendChild(f);let caught=false;f.onclick=()=>{if(caught)return;caught=true;n++;f.remove();document.getElementById('snowCount').textContent='ПОЙМАНО: '+n+' / 7';if(n===3)document.getElementById('forestNote').textContent='Нашла первые три! Я бы сейчас тобой гордился ещё сильнее ❤️';if(n===7){document.getElementById('forestNote').textContent='Все семь! Последняя снежинка оставила тебе послание.';document.getElementById('forestNext').disabled=false;}};setTimeout(()=>{if(f.isConnected)f.remove()},5500);};let timer=setInterval(()=>{if(n>=7){clearInterval(timer);return}spawn()},850);spawn()}
-function startMemory(){show('memory',32);const symbols=['💍','🌹','👜','👢','💄','✨'];let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);let first=null,lock=false,matched=0;const grid=document.getElementById('memoryGrid');grid.innerHTML='';deck.forEach((s,i)=>{let b=document.createElement('button');b.className='mem';b.textContent='✦';b.dataset.symbol=s;b.onclick=()=>{if(lock||b.classList.contains('done')||b===first||b.classList.contains('open'))return;b.classList.add('open');b.textContent=s;if(!first){first=b;return}lock=true;if(first.dataset.symbol===s){first.classList.add('done');b.classList.add('done');first=null;matched++;document.getElementById('pairCount').textContent='НАЙДЕНО ПАР: '+matched+' / 6';lock=false;if(matched===6){document.getElementById('memoryNote').textContent='Все пары найдены! Ты замечательная, моя девочка.';document.getElementById('memoryNext').disabled=false}}else{let prev=first;first=null;setTimeout(()=>{prev.classList.remove('open');b.classList.remove('open');prev.textContent='✦';b.textContent='✦';lock=false},750)}};grid.appendChild(b)})}
-function stylePick(step,key,btn){document.querySelectorAll('#style'+step+' .style-card').forEach(x=>x.classList.remove('chosen'));btn.classList.add('chosen');state.styles[step]=key;let cat=key==='jewelryBold'?'jewelry':key;state.score[cat]=(state.score[cat]||0)+2;if(Object.keys(state.styles).length===3)document.getElementById('workNext').disabled=false}
-function riddle(n,ok,btn){let box=document.getElementById('r'+n);if(state.riddles.includes(n))return;box.querySelectorAll('button').forEach(x=>x.disabled=true);btn.classList.add(ok?'correct':'wrong');if(ok){state.riddles.push(n);document.getElementById('riddleNote').textContent='Верно! Один ключ загорелся. Осталось: '+(3-state.riddles.length)+'.';}else{document.getElementById('riddleNote').textContent='Не беда, моя девочка. В этой загадке правильный ответ уже найден — попробуй ещё раз.';setTimeout(()=>{box.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('wrong')})},700)}if(state.riddles.length===3){document.getElementById('riddleNote').textContent='Все три ключа у тебя! Дверь открывается…';document.getElementById('riddleNext').disabled=false}}
-function prepareFinal(){let scores=state.score;let sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);if(!sorted[0]||scores[sorted[0]]===0)sorted=['beauty','jewelry','bags','clothes','shoes'];let picks=sorted.slice(0,3);state.picks=picks.map((cat,i)=>({cat,item:giftData[cat][i===0?0:1]}));let root=document.getElementById('results');root.innerHTML='';state.picks.forEach((p,i)=>{let d=document.createElement('div');d.className='result';d.innerHTML='<div class="eyebrow">ИДЕЯ '+(i+1)+'</div><div class="emoji">'+p.item[0]+'</div><h3>'+p.item[1]+'</h3><p>'+p.item[2]+'</p><button class="choiceBtn" onclick="selectGift('+i+',this)">Мне нравится эта идея</button>';root.appendChild(d)});show('final',100)}
-function selectGift(i,btn){state.selected=i;document.querySelectorAll('.choiceBtn').forEach(x=>x.classList.remove('chosen'));btn.classList.add('chosen')}
-function chosenText(){if(state.selected===null)return 'Пока не выбрала вариант';let p=state.picks[state.selected];return p.item[1]+' — '+p.item[2]}
-function shareText(){return 'Даниил, я прошла твоё новогоднее приключение ❤️ Больше всего мне понравилась идея: '+chosenText()+'.'}
-function sendChoice(){if(state.selected===null){alert('Выбери идею, которая понравилась больше всего ❤️');return}location.href='https://wa.me/?text='+encodeURIComponent(shareText())}
+function show(id,p){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('bar').style.width=p+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function startRun(){show('level1',8);startCatch()}
+let catchState={score:0,time:25,ended:false,interval:null,spawn:null};
+function startCatch(){const field=document.getElementById('field1');field.innerHTML='';catchState={score:0,time:25,ended:false};document.getElementById('level1next').disabled=true;updateCatch();catchState.spawn=setInterval(spawnTarget,650);catchState.interval=setInterval(()=>{catchState.time--;updateCatch();if(catchState.time<=0||catchState.score>=12)endCatch()},1000)}
+function updateCatch(){document.getElementById('score1').textContent='ОЧКИ: '+catchState.score+' / 12';document.getElementById('time1').textContent='ВРЕМЯ: '+catchState.time;document.getElementById('timerbar1').style.width=(catchState.time/25*100)+'%'}
+function spawnTarget(){if(catchState.ended)return;let f=document.createElement('button');let r=Math.random();let kind=r<.22?'coal':r<.58?'star':'snow';f.className='target falling';f.textContent=kind==='coal'?'🪨':kind==='star'?'🌟':'❄️';f.style.left=(Math.random()*82+3)+'%';f.style.top='-15px';f.style.animationDuration=(2.5+Math.random()*1.2)+'s';f.onclick=()=>{if(catchState.ended)return;catchState.score=Math.max(0,catchState.score+(kind==='coal'?-2:kind==='star'?2:1));if(kind==='star')state.score.jewelry++;if(kind==='snow')state.score.beauty+=.4;f.remove();updateCatch();if(catchState.score>=12)endCatch()};document.getElementById('field1').appendChild(f);setTimeout(()=>f.remove(),4000)}
+function endCatch(){if(catchState.ended)return;catchState.ended=true;clearInterval(catchState.interval);clearInterval(catchState.spawn);document.querySelectorAll('#field1 .target').forEach(x=>x.remove());document.getElementById('hint1').textContent=catchState.score>=12?'Ура! Ты зажгла всю площадь! Золотые огоньки так и сияют.':'Время вышло, но праздник всё равно состоялся! Ты собрала '+catchState.score+' очков.';document.getElementById('level1next').disabled=false}
+function startMemory(){show('level2',28);let symbols=['💎','🌹','👜','👢','🎀','💄','⭐','🎁'];let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);let first=null,lock=false,found=0,moves=0,grid=document.getElementById('memory');grid.innerHTML='';document.getElementById('level2next').disabled=true;document.getElementById('pairs').textContent='ПАРЫ: 0 / 8';document.getElementById('moves').textContent='ХОДЫ: 0';document.getElementById('lights').innerHTML=Array.from({length:8},()=>'<span class="dot"></span>').join('');deck.forEach(sym=>{let b=document.createElement('button');b.className='mem';b.textContent='✦';b.dataset.sym=sym;b.onclick=()=>{if(lock||b.classList.contains('matched')||b===first||b.classList.contains('up'))return;b.classList.add('up');b.textContent=sym;if(!first){first=b;return}moves++;document.getElementById('moves').textContent='ХОДЫ: '+moves;lock=true;if(first.dataset.sym===sym){first.classList.add('matched');b.classList.add('matched');first=null;found++;state.score[sym==='💎'?'jewelry':sym==='🌹'||sym==='💄'?'beauty':sym==='👜'?'bags':sym==='👢'?'shoes':'clothes']+=1;document.getElementById('pairs').textContent='ПАРЫ: '+found+' / 8';document.querySelectorAll('#lights .dot')[found-1].classList.add('on');lock=false;if(found===8){document.getElementById('memnote').textContent='Все пары найдены! Ты зажгла всю ярмарку.';document.getElementById('level2next').disabled=false}}else{let old=first;first=null;setTimeout(()=>{old.classList.remove('up');b.classList.remove('up');old.textContent='✦';b.textContent='✦';lock=false},700)}};grid.appendChild(b)})}
+function wear(slot,emoji,cat,btn){document.querySelectorAll('#'+slot+' .item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');state.wear[slot]=emoji;state.score[cat]+=2;document.getElementById('acc').textContent=(state.wear.jewels||'')+' '+(state.wear.extras||'');if(state.wear.jewels&&state.wear.extras)document.getElementById('level3next').disabled=false}
+const map=[
+ ['S','#','#','#','#','#','#'],
+ ['.','.','.','#','.','.','.'],
+ ['#','#','.','#','.','#','.'],
+ ['.','.','.','.','.','#','.'],
+ ['.','#','#','#','.','.','.'],
+ ['.','.','.','#','#','#','E']
+];
+let player={x:0,y:0,stars:0,steps:0,got:[]};
+function startMaze(){show('level4',68);player={x:0,y:0,stars:0,steps:0,got:[]};drawMaze()}
+function drawMaze(){let root=document.getElementById('maze');root.innerHTML='';map.forEach((row,y)=>row.forEach((cell,x)=>{let d=document.createElement('div');d.style.cssText='aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:20px;background:'+(cell==='#'?'#344c3a':'#dcebdc12');let key=x+','+y;if(player.x===x&&player.y===y)d.textContent='🏮';else if(cell==='E')d.textContent='🚪';else if([[2,1],[4,3],[5,4]].some(([a,b])=>a===x&&b===y)&&!player.got.includes(key))d.textContent='⭐';root.appendChild(d)}));document.getElementById('starsMaze').textContent='ЗВЁЗДЫ: '+player.stars+' / 3';document.getElementById('stepsMaze').textContent='ШАГИ: '+player.steps}
+function move(dx,dy){let nx=player.x+dx,ny=player.y+dy;if(nx<0||ny<0||ny>=map.length||nx>=map[0].length||map[ny][nx]==='#')return;player.x=nx;player.y=ny;player.steps++;let key=nx+','+ny;if([[2,1],[4,3],[5,4]].some(([a,b])=>a===nx&&b===ny)&&!player.got.includes(key)){player.got.push(key);player.stars++;state.score.jewelry+=.5}drawMaze();if(map[ny][nx]==='E'){if(player.stars===3){document.getElementById('mazeNote').textContent='Ты собрала все звёзды и нашла выход!';document.getElementById('level4next').disabled=false}else{document.getElementById('mazeNote').textContent='Ворота пока не открываются. Найди все три звезды на дорожке.';player.x=5;player.y=4;drawMaze()}}}
+function shopPick(btn){let cat=btn.dataset.cat;if(btn.classList.contains('picked')){btn.classList.remove('picked');state.shop=state.shop.filter(x=>x!==cat)}else{if(state.shop.length>=2)return;btn.classList.add('picked');state.shop.push(cat)}document.getElementById('shopcount').textContent='ВЫБРАНО: '+state.shop.length+' / 2';document.getElementById('level5next').disabled=state.shop.length!==2}
+
+const preferenceBank={
+ jewelry:[
+  ['Что тебе было бы приятнее получить?',['Кольцо','Серьги','Цепочка или кулон','Браслет']],
+  ['Какой металл тебе ближе?',['Жёлтое золото','Белое золото / серебро','Розовое золото','Не принципиально']],
+  ['Какой стиль украшений нравится?',['Минимализм и нежность','Классика на каждый день','Заметное и эффектное','С камнями и блеском']]
+ ],
+ beauty:[
+  ['Что интереснее всего?',['Парфюм','Уход за лицом','Уход за телом','Декоративная косметика']],
+  ['Какие ароматы тебе ближе?',['Свежие и лёгкие','Цветочные','Сладкие и ванильные','Восточные и насыщенные','Не уверена / зависит от аромата']],
+  ['Какой формат подарка приятнее?',['Один хороший флакон / продукт','Набор из нескольких средств','Большой уходовый комплект','Миниатюры, чтобы попробовать']]
+ ],
+ clothes:[
+  ['Что хотелось бы обновить?',['Платье','Свитер / кардиган','Костюм или комплект','Верхняя одежда','Базовая вещь на каждый день']],
+  ['Какой стиль ближе?',['Женственный и элегантный','Повседневный и удобный','Спортивный / casual','Яркий и необычный']],
+  ['Какие цвета чаще выбираешь?',['Чёрный, белый, бежевый','Коричневый, бордовый, зелёный','Пастельные оттенки','Яркие цвета','Люблю разные цвета']]
+ ],
+ bags:[
+  ['Какая сумка тебе нужна больше всего?',['Небольшая на каждый день','Вместительная повседневная','Сумка на выход','Кросс-боди через плечо','Рюкзак']],
+  ['Какая форма нравится?',['Строгая и классическая','Мягкая и свободная','Компактная и аккуратная','Необычная, с характером']],
+  ['Какой цвет выбрала бы?',['Чёрный','Молочный / бежевый','Коричневый','Бордовый / зелёный','Другой / не важно']]
+ ],
+ shoes:[
+  ['Какую обувь хотелось бы?',['Сапоги','Ботинки','Кроссовки','Туфли / ботильоны','Удобная обувь на каждый день']],
+  ['Что важнее всего?',['Комфорт и удобство','Красивый внешний вид','Чтобы подходила ко всему','И комфорт, и красота']],
+  ['Какой цвет предпочитаешь?',['Чёрный','Светлый / молочный','Коричневый','Необычный цвет','Не принципиально']]
+ ]
+};
+let preferenceQuestions=[], preferenceIndex=0, preferenceAnswers={};
+function finishGame(){
+ state.shop.forEach(c=>state.score[c]+=5);
+ preferenceQuestions=[];
+ state.shop.forEach(cat=>preferenceBank[cat].forEach((q,i)=>preferenceQuestions.push({cat,question:q[0],options:q[1],key:cat+'_'+i})));
+ preferenceIndex=0;preferenceAnswers={};
+ renderPreference();show('preferences',93);
+}
+function renderPreference(){
+ const q=preferenceQuestions[preferenceIndex],panel=document.getElementById('questionPanel');
+ document.getElementById('qprogress').textContent='ВОПРОС '+(preferenceIndex+1)+' / '+preferenceQuestions.length;
+ document.getElementById('qcategory').textContent=({jewelry:'УКРАШЕНИЯ',beauty:'КРАСОТА И АРОМАТЫ',clothes:'ОДЕЖДА',bags:'СУМКИ И АКСЕССУАРЫ',shoes:'ОБУВЬ'})[q.cat];
+ document.getElementById('qbar').style.width=((preferenceIndex)/preferenceQuestions.length*100)+'%';
+ panel.innerHTML='<div class="eyebrow">Подскажи мне, любимая</div><h2 style="font-size:26px">'+q.question+'</h2><div class="outfit" id="answerOptions"></div>';
+ const wrap=document.getElementById('answerOptions');
+ q.options.forEach((opt,i)=>{const b=document.createElement('button');b.className='item';b.innerHTML='<span class="ico">'+(['✦','❄','♡','✧','❋'][i%5])+'</span><strong>'+opt+'</strong>';b.onclick=()=>{wrap.querySelectorAll('.item').forEach(x=>x.classList.remove('active'));b.classList.add('active');preferenceAnswers[q.key]=opt;document.getElementById('qnext').disabled=false};wrap.appendChild(b)});
+ document.getElementById('qnext').textContent=preferenceIndex===preferenceQuestions.length-1?'Показать мои варианты':'Следующий вопрос';
+ document.getElementById('qnext').disabled=!preferenceAnswers[q.key];
+}
+function nextPreference(){
+ if(preferenceIndex<preferenceQuestions.length-1){preferenceIndex++;renderPreference();return}
+ buildPersonalResults();
+}
+function buildPersonalResults(){
+ let cats=[...state.shop].sort((a,b)=>state.score[b]-state.score[a]);
+ let top=[...cats,...Object.entries(state.score).filter(([c])=>!cats.includes(c)).sort((a,b)=>b[1]-a[1]).map(x=>x[0])].slice(0,3);
+ state.picks=top.map((cat,i)=>{
+  const answers=Object.entries(preferenceAnswers).filter(([k])=>k.startsWith(cat+'_')).map(x=>x[1]);
+  const specific=answers.length?answers.join(' · '):'';
+  let item=gifts[cat][i===0?0:1].slice();
+  if(specific)item[2]+=' По твоим ответам: '+specific+'.';
+  return {cat,item,answers};
+ });
+ let root=document.getElementById('results');root.innerHTML='';
+ state.picks.forEach((p,i)=>{let d=document.createElement('div');d.className='result';d.innerHTML='<div class="eyebrow">ИДЕЯ '+(i+1)+'</div><div class="ico">'+p.item[0]+'</div><h3>'+p.item[1]+'</h3><p>'+p.item[2]+'</p><button class="btn ghost" onclick="selectGift('+i+',this)">Вот это мне нравится</button>';root.appendChild(d)});
+ show('final',100);
+}
+function selectGift(i,btn){state.selected=i;document.querySelectorAll('#results .btn').forEach(x=>x.classList.remove('picked'));btn.classList.add('picked')}
+function shareText(){let s=state.selected===null?'Я пока не выбрала один вариант':state.picks[state.selected].item[1];return 'Даниил, я прошла твоё зимнее приключение ❤️ Больше всего мне понравилась идея: '+s+'.'}
+function sendChoice(){if(state.selected===null){alert('Сначала выбери идею, которая тебе нравится ❤️');return}location.href='https://wa.me/?text='+encodeURIComponent(shareText())}
 async function copyChoice(){if(state.selected===null){alert('Сначала выбери идею ❤️');return}try{await navigator.clipboard.writeText(shareText());alert('Ответ скопирован. Отправь его Даниилу ❤️')}catch(e){prompt('Скопируй ответ:',shareText())}}
-for(let i=0;i<35;i++){let f=document.createElement('span');f.className='bgflake';f.textContent=['❄','✧','·'][i%3];f.style.left=Math.random()*100+'%';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*14)+'px';document.getElementById('snowbg').appendChild(f)}
-catchSnow();
+for(let i=0;i<36;i++){let f=document.createElement('span');f.className='bgflake';f.textContent=['❄','✧','·'][i%3];f.style.left=Math.random()*100+'%';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*13)+'px';document.getElementById('snowbg').appendChild(f)}
 </script></body></html>
