@@ -677,7 +677,15 @@ function initPhaserTown(){
     btn.addEventListener('contextmenu',e=>e.preventDefault());
    });
    this.add.text(20,20,'ЗИМНИЙ ГОРОД ЖЕЛАНИЙ',{fontFamily:'Georgia',fontSize:'21px',color:'#fff0cb',backgroundColor:'#14271ecc',padding:{x:12,y:8}}).setScrollFactor(0).setDepth(2000);
-   this.add.text(20,58,'WASD / ← ↑ ↓ →   •   E — взаимодействие',{fontFamily:'Arial',fontSize:'16px',color:'#fff7e8',backgroundColor:'#14271eaa',padding:{x:9,y:6}}).setScrollFactor(0).setDepth(2000);
+   if (!window.matchMedia("(max-width: 600px)").matches) {
+    this.add.text(20,58,'WASD / ← ↑ ↓ →   •   E — взаимодействие',{
+        fontFamily:'Arial',
+        fontSize:'16px',
+        color:'#fff7e8',
+        backgroundColor:'#14271eaa',
+        padding:{x:9,y:6}
+    }).setScrollFactor(0).setDepth(2000);
+}
    // small animated snowflakes drawn as game objects
    this.flakes=Array.from({length:70},()=>this.add.circle(Phaser.Math.Between(0,W),Phaser.Math.Between(0,H),Phaser.Math.Between(1,3),0xffffff,.8).setDepth(1500));
   }
