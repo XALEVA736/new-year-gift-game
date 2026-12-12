@@ -215,7 +215,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 }
 
 
-/* Живой слой поверх иллюстрации: героиня, Снежка и снег */
+/* Живой слой поверх иллюстрации: героиня, Бодя и снег */
 .town-frame{position:relative;isolation:isolate}
 #townCanvas{display:none}
 .town-hotspots{z-index:2}
@@ -233,9 +233,10 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 .town-hero.walking .hero-body{animation:heroBob .24s ease-in-out infinite alternate}
 .town-hero.walking .hero-head{animation:heroBob .24s ease-in-out infinite alternate-reverse}
 @keyframes heroBob{to{transform:translateY(-3px)}}
-.town-cat{position:absolute;z-index:3;left:57%;top:76%;font-size:30px;filter:drop-shadow(0 5px 4px #172a3288);animation:catIdle 1.8s ease-in-out infinite;cursor:pointer}
-@keyframes catIdle{50%{transform:translateY(-5px)}}
-.town-cat:after{content:"Снежка";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:10px Georgia;color:#fff4d6;text-shadow:0 1px 4px #172a32;white-space:nowrap}
+.town-pug{position:absolute;z-index:3;left:57%;top:76%;font-size:30px;filter:drop-shadow(0 5px 4px #172a3288);animation:pugIdle 1.8s ease-in-out infinite;cursor:pointer}
+@keyframes pugIdle{50%{transform:translateY(-5px)}}
+.town-pug.nearby{filter:drop-shadow(0 0 12px #ffe6a1) drop-shadow(0 5px 4px #172a3288);transform:scale(1.18)}
+.town-pug:after{content:"Бодя";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:10px Georgia;color:#fff4d6;text-shadow:0 1px 4px #172a32;white-space:nowrap}
 .town-controls{display:flex}
 .town-action:disabled{opacity:.5}
 .town-spot{z-index:3;min-width:63px;min-height:50px}
@@ -244,7 +245,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 @media(max-width:520px){
  .town-frame{aspect-ratio:1.18/1;min-height:245px}
  .town-hero{transform:translate(-50%,-50%) scale(.85)}
- .town-cat{font-size:25px}
+ .town-pug{font-size:25px}
  .town-controls{display:flex}
 }
 
@@ -290,7 +291,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
    <button class="town-spot spot-shoes" onclick="townOpenShop('shoes')" aria-label="Обувная мастерская"><span>✦</span><small>Обувь</small></button>
   </div>
   <div class="town-snow-overlay" aria-hidden="true"></div>
-  <div class="town-cat" id="townCat" title="Снежка">🐈</div>
+  <div class="town-pug" id="townPug" title="Бодя">🐶</div>
   <div class="town-hero" id="townHero" aria-label="Женя, героиня игры">
    <span class="hero-shadow"></span><span class="hero-body">🧥</span><span class="hero-head">👩🏻</span><span class="hero-scarf">🧣</span>
   </div>
@@ -323,7 +324,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
 <section class="scene" id="level2">
  <div class="tag">Глава 2 · Дуэль желаний</div><h2>Сердце подскажет быстрее</h2>
  <p>Сейчас перед тобой будут появляться две красивые находки. Выбери одну — ту, на которую хочется посмотреть ещё раз. Каждая пара поможет мне лучше понять твой вкус.</p>
- <div class="hud"><span id="discoveryProgress">ВЫБОР 1</span><span id="discoveryCategory">ТВОЙ СТИЛЬ</span></div>
+ <div class="hud"><span id="discoveryProgress">ВЫБОР 1</span><span id="discoveryPugegory">ТВОЙ СТИЛЬ</span></div>
  <div class="duel-arena"><div class="sparkle-line">✧ ✦ ✧</div><div class="panel" id="discoveryPanel"></div></div>
  <button class="btn" id="discoveryNext" disabled onclick="nextDiscovery()">Следующий выбор</button>
 </section>
@@ -347,7 +348,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
  <div class="tag">Тайная примерочная желаний</div>
  <h2>А теперь — самое интересное.</h2>
  <p>Я хочу понять не только, что тебе нравится, но и какую именно вещь ты бы выбрала. Отвечай так, как хочется. Это наши с тобой маленькие подсказки.</p>
- <div class="hud"><span id="qprogress">ВОПРОС 1</span><span id="qcategory">ТВОИ ПРЕДПОЧТЕНИЯ</span></div>
+ <div class="hud"><span id="qprogress">ВОПРОС 1</span><span id="qpugegory">ТВОИ ПРЕДПОЧТЕНИЯ</span></div>
  <div class="progress" style="margin:10px 0 18px"><span id="qbar" style="width:0%"></span></div>
  <div class="panel" id="questionPanel"></div>
  <button class="btn" id="qnext" disabled onclick="nextPreference()">Дальше</button>
@@ -469,10 +470,16 @@ function townDraw(){
  // proximity marker
  townNear=townShops.map(s=>({s,d:Math.hypot((s.x+s.w/2)-townPlayer.x,(s.y+s.h+20)-townPlayer.y)})).sort((a,b)=>a.d-b.d)[0];
  const can=townNear&&townNear.d<88;
- document.getElementById('townInteract').disabled=!can;
- document.getElementById('townInteract').textContent=can?'Осмотреть '+townNear.s.title:'Подойди к витрине';
- if(can)document.getElementById('townObjective').textContent='✦ Рядом: '+townNear.s.name;
- else document.getElementById('townObjective').textContent='✦ Исследуй городок';
+ const pugEl=document.getElementById('townPug');
+ const pugX=365,pugY=319;
+ townPugNear=Math.hypot(pugX-townPlayer.x,pugY-townPlayer.y)<72;
+ pugEl.classList.toggle('nearby',townPugNear);
+ const action=document.getElementById('townInteract');
+ action.disabled=!(can||townPugNear);
+ action.textContent=townPugNear?'Поговорить со Бодей':(can?'Осмотреть '+townNear.s.title:'Подойди к персонажу или витрине');
+ if(townPugNear)document.getElementById('townObjective').textContent=bodiaQuestState===0?'✦ Бодя хочет с тобой поговорить':'✦ Поговори со Бодей';
+ else if(can)document.getElementById('townObjective').textContent='✦ Рядом: '+townNear.s.name;
+ else document.getElementById('townObjective').textContent=bodiaQuestState===1?'✦ Найди витрину и вернись к Боде':'✦ Исследуй городок';
  townFrame++;
 }
 function townLoop(ts){
@@ -485,9 +492,47 @@ function townLoop(ts){
  requestAnimationFrame(townLoop);
 }
 function townToast(t){const el=document.getElementById('townToast');el.textContent=t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
-document.getElementById('townCat').addEventListener('click',()=>{
- townToast('Снежка машет хвостиком и зовёт тебя исследовать город! 🐾');
-});
+let bodiaQuestState=0; // 0 — not met, 1 — find a shop, 2 — quest complete
+let townPugNear=false;
+function bodiaTalk(){
+ if(!townPugNear){townToast('Подойди поближе к Боде 🐶');return}
+ const icon=document.getElementById('townModalIcon');
+ const title=document.getElementById('townModalTitle');
+ const copy=document.getElementById('townModalText');
+ const actions=document.getElementById('townModalActions');
+ actions.innerHTML='';
+ icon.textContent='🐶';
+ title.textContent='Бодя';
+ let message='';
+ let primary='';
+ if(bodiaQuestState===0){
+  message='Гав-гав! Привет, Женя. Я Бодя, твой знакомый мопс! Я тут главный по весёлым приключениям. Здесь спрятаны желания, которые загораются только тогда, когда находишь что-то по-настоящему своё. Давай начнём с маленького приключения? Загляни в любую витрину и возвращайся ко мне.';
+  primary='Начать задание';
+ }else if(bodiaQuestState===1){
+  if(state.shop.length===0){
+   message='Гав!  Осмотрись вокруг и выбери одну витрину, которая тебе понравится. Не торопись — пусть первой будет та, что притянула взгляд.';
+   primary='Понятно!';
+  }else{
+   message='Ты нашла свою первую витрину! ✨ Я чувствую, что город начинает открывать тебе свои секреты. Держи маленькую звёздочку удачи и продолжай исследование.';
+   primary='Получить звёздочку';
+  }
+ }else{
+  message='Ты отлично справилась с первым заданием! Теперь город открыт для тебя. Выбирай витрины, которые тебе интересны, а я буду рядом, если понадобится подсказка. Гав!  🐶';
+  primary='Продолжить прогулку';
+ }
+ const yes=document.createElement('button');
+ yes.innerHTML='<span>✨</span>'+primary;
+ yes.onclick=()=>{
+  if(bodiaQuestState===0){bodiaQuestState=1;townToast('Задание Боди: выбери одну витрину и вернись к ней!');}
+  else if(bodiaQuestState===1&&state.shop.length>0){bodiaQuestState=2;townToast('Задание выполнено! Бодя дарит тебе звёздочку ✨');}
+  closeTownModal();
+ };
+ actions.appendChild(yes);
+ const later=document.createElement('button');later.innerHTML='<span>🐶</span>Позже';later.onclick=closeTownModal;actions.appendChild(later);
+ copy.textContent=message;
+ document.getElementById('townModal').style.display='grid';
+}
+document.getElementById('townPug').addEventListener('click',bodiaTalk);
 
 
 function townOpenShop(id){
@@ -504,6 +549,7 @@ function townOpenShop(id){
 }
 
 function townInteract(){
+ if(townPugNear){bodiaTalk();return}
  if(!townNear||townNear.d>=88)return;
  const s=townNear.s;
  if(state.shop.includes(s.id)){townToast('Ты уже заглянула сюда ❤️');return}
@@ -516,11 +562,11 @@ function townInteract(){
  if(state.shop.length>=3){b.disabled=true;document.getElementById('townModalText').textContent='Ты уже выбрала три витрины. Можешь продолжить приключение или вернуться к своим находкам.'}
  document.getElementById('townModal').style.display='grid';
 }
-function chooseTownShop(cat){
- if(state.shop.length>=3&&!state.shop.includes(cat))return;
- const s=townShops.find(x=>x.id===cat);if(!state.shop.includes(cat)){state.shop.push(cat);state.score[cat]+=5;townVisited.push(cat)}
+function chooseTownShop(pug){
+ if(state.shop.length>=3&&!state.shop.includes(pug))return;
+ const s=townShops.find(x=>x.id===pug);if(!state.shop.includes(pug)){state.shop.push(pug);state.score[pug]+=5;townVisited.push(pug)}
  document.getElementById('townCount').textContent=state.shop.length+' / 3 находки';
- document.getElementById('townCollectionItems').textContent=state.shop.map(x=>townShops.find(s=>s.id===x).icon+' '+categoryNames[x]).join('  ·  ');
+ document.getElementById('townCollectionItems').textContent=state.shop.map(x=>townShops.find(s=>s.id===x).icon+' '+pugegoryNames[x]).join('  ·  ');
  document.getElementById('level1next').disabled=state.shop.length===0;
  townToast('В коллекцию добавлено: '+s.title+' ✨');
  closeTownModal();
@@ -543,7 +589,7 @@ for(let i=0;i<55;i++)townSnow.push({x:Math.random()*640,y:Math.random()*420,s:Ma
 requestAnimationFrame(townLoop);
 
 function startRun(){townPlayer.x=320;townPlayer.y=345;show('level1',12);townDraw()}
-const categoryNames={jewelry:'Украшения',beauty:'Парфюм и красота',clothes:'Одежда',bags:'Сумки и аксессуары',shoes:'Обувь'};
+const pugegoryNames={jewelry:'Украшения',beauty:'Парфюм и красота',clothes:'Одежда',bags:'Сумки и аксессуары',shoes:'Обувь'};
 const discoveryBank={
  jewelry:[['Что скорее выбрала бы для себя?',['Тонкое лаконичное украшение','Заметное украшение, которое притягивает взгляд']],['Что тебе ближе по металлу?',['Жёлтое золото','Белое золото или серебро']],['Какой акцент нравится?',['Гладкое, без камней','С камнями или необычной фактурой']]],
  beauty:[['Что интереснее получить?',['Парфюм','Косметику или средства ухода']],['Какое настроение аромата ближе?',['Свежий, чистый, лёгкий','Тёплый, сладкий или цветочный']],['Какой формат приятнее?',['Один особенный продукт','Красивый набор из нескольких средств']]],
@@ -552,16 +598,16 @@ const discoveryBank={
  shoes:[['Какую пару приятнее было бы найти?',['Сапоги или ботинки','Кроссовки или туфли']],['Что важнее?',['Комфорт на каждый день','Эффектный внешний вид']],['Какой цвет выбрала бы?',['Базовый и универсальный','Необычный или выразительный']]]
 };
 let discoveryQuestions=[],discoveryIndex=0,discoveryAnswers={};
-function shopPick(btn){const cat=btn.dataset.cat;if(btn.classList.contains('picked')){btn.classList.remove('picked');state.shop=state.shop.filter(x=>x!==cat)}else{if(state.shop.length>=3)return;btn.classList.add('picked');state.shop.push(cat)}document.getElementById('shopcount').textContent='ВЫБРАНО: '+state.shop.length+' / 3';document.getElementById('level1next').disabled=state.shop.length===0}
-function startDiscovery(){discoveryQuestions=[];discoveryAnswers={};state.shop.forEach(cat=>discoveryBank[cat].forEach((q,i)=>discoveryQuestions.push({cat,question:q[0],options:q[1],key:cat+'_'+i})));discoveryIndex=0;renderDiscovery();show('level2',38)}
+function shopPick(btn){const pug=btn.dataset.pug;if(btn.classList.contains('picked')){btn.classList.remove('picked');state.shop=state.shop.filter(x=>x!==pug)}else{if(state.shop.length>=3)return;btn.classList.add('picked');state.shop.push(pug)}document.getElementById('shopcount').textContent='ВЫБРАНО: '+state.shop.length+' / 3';document.getElementById('level1next').disabled=state.shop.length===0}
+function startDiscovery(){discoveryQuestions=[];discoveryAnswers={};state.shop.forEach(pug=>discoveryBank[pug].forEach((q,i)=>discoveryQuestions.push({pug,question:q[0],options:q[1],key:pug+'_'+i})));discoveryIndex=0;renderDiscovery();show('level2',38)}
 function renderDiscovery(){
  const q=discoveryQuestions[discoveryIndex],panel=document.getElementById('discoveryPanel');
  const icons={jewelry:['💎','✨','💍','🌙'],beauty:['🌸','🧴','🌹','🫧'],clothes:['👗','🧥','🧶','🪡'],bags:['👜','👛','🎀','🧳'],shoes:['👢','👠','👟','✨']};
  document.getElementById('discoveryProgress').textContent='ДУЭЛЬ '+(discoveryIndex+1)+' / '+discoveryQuestions.length;
- document.getElementById('discoveryCategory').textContent=categoryNames[q.cat].toUpperCase();
+ document.getElementById('discoveryPugegory').textContent=pugegoryNames[q.pug].toUpperCase();
  panel.innerHTML='<div class="eyebrow">Раунд '+(discoveryIndex+1)+' · выбери сердцем</div><h2 style="font-size:25px;text-align:center">'+q.question+'</h2><div class="duel-options" id="discoveryOptions"></div><p style="text-align:center;font-size:12px;margin:0">Коснись той находки, которая нравится больше</p>';
  const wrap=document.getElementById('discoveryOptions');
- q.options.forEach((opt,i)=>{const b=document.createElement('button');b.className='duel-card'+(discoveryAnswers[q.key]===opt?' chosen':'');b.innerHTML='<span class="duel-icon">'+(icons[q.cat][(discoveryIndex+i)%icons[q.cat].length])+'</span><strong>'+opt+'</strong>';b.onclick=()=>{wrap.querySelectorAll('.duel-card').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');discoveryAnswers[q.key]=opt;document.getElementById('discoveryNext').disabled=false};wrap.appendChild(b)});
+ q.options.forEach((opt,i)=>{const b=document.createElement('button');b.className='duel-card'+(discoveryAnswers[q.key]===opt?' chosen':'');b.innerHTML='<span class="duel-icon">'+(icons[q.pug][(discoveryIndex+i)%icons[q.pug].length])+'</span><strong>'+opt+'</strong>';b.onclick=()=>{wrap.querySelectorAll('.duel-card').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');discoveryAnswers[q.key]=opt;document.getElementById('discoveryNext').disabled=false};wrap.appendChild(b)});
  document.getElementById('discoveryNext').textContent=discoveryIndex===discoveryQuestions.length-1?'Открыть следующую главу':'Следующая дуэль';document.getElementById('discoveryNext').disabled=!discoveryAnswers[q.key];
 }
 function nextDiscovery(){if(discoveryIndex<discoveryQuestions.length-1){discoveryIndex++;renderDiscovery();return}show('level3',68)}
@@ -602,14 +648,14 @@ let preferenceQuestions=[], preferenceIndex=0, preferenceAnswers={};
 function finishGame(){
  state.shop.forEach(c=>state.score[c]+=5);
  preferenceQuestions=[];
- state.shop.forEach(cat=>preferenceBank[cat].forEach((q,i)=>preferenceQuestions.push({cat,question:q[0],options:q[1],key:cat+'_'+i})));
+ state.shop.forEach(pug=>preferenceBank[pug].forEach((q,i)=>preferenceQuestions.push({pug,question:q[0],options:q[1],key:pug+'_'+i})));
  preferenceIndex=0;preferenceAnswers={};
  renderPreference();show('preferences',93);
 }
 function renderPreference(){
  const q=preferenceQuestions[preferenceIndex],panel=document.getElementById('questionPanel');
  document.getElementById('qprogress').textContent='ВОПРОС '+(preferenceIndex+1)+' / '+preferenceQuestions.length;
- document.getElementById('qcategory').textContent=({jewelry:'УКРАШЕНИЯ',beauty:'КРАСОТА И АРОМАТЫ',clothes:'ОДЕЖДА',bags:'СУМКИ И АКСЕССУАРЫ',shoes:'ОБУВЬ'})[q.cat];
+ document.getElementById('qpugegory').textContent=({jewelry:'УКРАШЕНИЯ',beauty:'КРАСОТА И АРОМАТЫ',clothes:'ОДЕЖДА',bags:'СУМКИ И АКСЕССУАРЫ',shoes:'ОБУВЬ'})[q.pug];
  document.getElementById('qbar').style.width=((preferenceIndex)/preferenceQuestions.length*100)+'%';
  panel.innerHTML='<div class="eyebrow">Подскажи мне, любимая</div><h2 style="font-size:26px">'+q.question+'</h2><div class="outfit" id="answerOptions"></div>';
  const wrap=document.getElementById('answerOptions');
@@ -622,16 +668,16 @@ function nextPreference(){
  buildPersonalResults();
 }
 function buildPersonalResults(){
- let cats=[...state.shop].sort((a,b)=>state.score[b]-state.score[a]);
- let top=[...cats,...Object.entries(state.score).filter(([c])=>!cats.includes(c)).sort((a,b)=>b[1]-a[1]).map(x=>x[0])].slice(0,3);
- state.picks=top.map((cat,i)=>{
-  const answers=Object.entries(preferenceAnswers).filter(([k])=>k.startsWith(cat+'_')).map(x=>x[1]);
+ let pugs=[...state.shop].sort((a,b)=>state.score[b]-state.score[a]);
+ let top=[...pugs,...Object.entries(state.score).filter(([c])=>!pugs.includes(c)).sort((a,b)=>b[1]-a[1]).map(x=>x[0])].slice(0,3);
+ state.picks=top.map((pug,i)=>{
+  const answers=Object.entries(preferenceAnswers).filter(([k])=>k.startsWith(pug+'_')).map(x=>x[1]);
   const specific=answers.length?answers.join(' · '):'';
-  let item=gifts[cat][i===0?0:1].slice();
-  const discovered=Object.entries(discoveryAnswers).filter(([k])=>k.startsWith(cat+'_')).map(x=>x[1]);
+  let item=gifts[pug][i===0?0:1].slice();
+  const discovered=Object.entries(discoveryAnswers).filter(([k])=>k.startsWith(pug+'_')).map(x=>x[1]);
   if(discovered.length)item[2]+=' По твоим выборам: '+discovered.join('; ')+'.';
   if(specific)item[2]+=' Твои уточнения: '+specific+'.';
-  return {cat,item,answers};
+  return {pug,item,answers};
  });
  let root=document.getElementById('results');root.innerHTML='';
  state.picks.forEach((p,i)=>{
@@ -670,8 +716,8 @@ function selectGift(i,btn){
  document.getElementById('sendFinal').textContent='Отправить моё желание Даниилу ❤️';
  document.getElementById('chosenMessage').scrollIntoView({behavior:'smooth',block:'center'});
 }
-function shareText(){let s=state.selected===null?'Я пока не выбрала один вариант':state.picks[state.selected].item[1];let lines=['Даниил, я прошла твоё зимнее приключение ❤️','Мой главный выбор: '+s+'.','', 'Выбранные направления: '+state.shop.map(c=>categoryNames[c]).join(', ')+'.','Мои уточнения:'];Object.entries(discoveryAnswers).forEach(([k,v])=>{let q=discoveryQuestions.find(x=>x.key===k);lines.push((q?categoryNames[q.cat]+': ':'')+v)});Object.entries(preferenceAnswers).forEach(([k,v])=>{let q=preferenceQuestions.find(x=>x.key===k);lines.push((q?categoryNames[q.cat]+': ':'')+v)});let wish=document.getElementById('wishText')?.value.trim(),avoid=document.getElementById('avoidText')?.value.trim(),budget=document.getElementById('budgetText')?.value;if(wish)lines.push('Давно присматриваю: '+wish);if(avoid)lines.push('Точно не хочу: '+avoid);if(budget)lines.push('По формату подарка: '+budget);return lines.join('\n')}
-function sendChoice(){if(state.selected===null){alert('Сначала выбери идею, которая тебе нравится ❤️');return}location.href='https://wa.me/?text='+encodeURIComponent(shareText())}
+function shareText(){let s=state.selected===null?'Я пока не выбрала один вариант':state.picks[state.selected].item[1];let lines=['Даниил, я прошла твоё зимнее приключение ❤️','Мой главный выбор: '+s+'.','', 'Выбранные направления: '+state.shop.map(c=>pugegoryNames[c]).join(', ')+'.','Мои уточнения:'];Object.entries(discoveryAnswers).forEach(([k,v])=>{let q=discoveryQuestions.find(x=>x.key===k);lines.push((q?pugegoryNames[q.pug]+': ':'')+v)});Object.entries(preferenceAnswers).forEach(([k,v])=>{let q=preferenceQuestions.find(x=>x.key===k);lines.push((q?pugegoryNames[q.pug]+': ':'')+v)});let wish=document.getElementById('wishText')?.value.trim(),avoid=document.getElementById('avoidText')?.value.trim(),budget=document.getElementById('budgetText')?.value;if(wish)lines.push('Давно присматриваю: '+wish);if(avoid)lines.push('Точно не хочу: '+avoid);if(budget)lines.push('По формату подарка: '+budget);return lines.join('\n')}
+function sendChoice(){if(state.selected===null){alert('Сначала выбери идею, которая тебе нравится ❤️');return}lopugion.href='https://wa.me/?text='+encodeURIComponent(shareText())}
 async function copyChoice(){if(state.selected===null){alert('Сначала выбери идею ❤️');return}try{await navigator.clipboard.writeText(shareText());alert('Ответ скопирован. Отправь его Даниилу ❤️')}catch(e){prompt('Скопируй ответ:',shareText())}}
 for(let i=0;i<36;i++){let f=document.createElement('span');f.className='bgflake';f.textContent=['❄','✧','·'][i%3];f.style.left=Math.random()*100+'%';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*13)+'px';document.getElementById('snowbg').appendChild(f)}
 </script></body></html>
