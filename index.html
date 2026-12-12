@@ -715,16 +715,26 @@ function initPhaserTown(){
    if(!(vx||vy))this.player.setFrame(({down:0,up:4,left:8,right:12})[dir]);
    this.player.setDepth(this.player.y+100);
    const moving=!!(vx||vy);
-   // Бодя самостоятельно гуляет и играет в своей части площади; за Женей не следует.
-   if(!this.pugRoamUntil || this.time.now>this.pugRoamUntil){
-    const roamX=Phaser.Math.Clamp(this.pug.x+Phaser.Math.Between(-115,115),300,1010);
-    const roamY=Phaser.Math.Clamp(this.pug.y+Phaser.Math.Between(-75,75),330,690);
+   // Бодя гуляет самостоятельно: один плавный переход за раз, затем отдыхает.
+   if(!this.pugRoaming && (!this.pugNextRoam || this.time.now>=this.pugNextRoam)){
+    const roamX=Phaser.Math.Clamp(this.pug.x+Phaser.Math.Between(-75,75),330,980);
+    const roamY=Phaser.Math.Clamp(this.pug.y+Phaser.Math.Between(-48,48),350,665);
     const dx=roamX-this.pug.x,dy=roamY-this.pug.y;
     const pugDir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');
-    this.pug.lastDir=pugDir;this.pug.play('bodya_'+pugDir,true);
-    this.tweens.add({targets:this.pug,x:roamX,y:roamY,duration:Phaser.Math.Between(1800,3200),ease:'Sine.InOut',
-     onComplete:()=>{this.pug.anims.stop();this.pug.setFrame(({down:0,up:4,left:8,right:12})[this.pug.lastDir||'down']);}});
-    this.pugRoamUntil=this.time.now+Phaser.Math.Between(3500,5500);
+    const pug=this.pug;
+    this.pugRoaming=true;
+    pug.play('bodya_'+pugDir,true);
+    this.tweens.add({
+     targets:pug,x:roamX,y:roamY,
+     duration:Phaser.Math.Clamp(Math.hypot(dx,dy)*24,1800,3600),
+     ease:'Sine.easeInOut',
+     onComplete:()=>{
+      pug.anims.stop();
+      pug.setFrame(({down:0,up:4,left:8,right:12})[pugDir]);
+      this.pugRoaming=false;
+      this.pugNextRoam=this.time.now+Phaser.Math.Between(1800,3200);
+     }
+    });
    }
    this.pug.setDepth(this.pug.y+99);
    const px=this.player.x,py=this.player.y;
