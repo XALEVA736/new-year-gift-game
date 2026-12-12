@@ -325,6 +325,12 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
   #level1 .town-help {font-size:14px!important}
 }
 
+
+/* Mobile polish: render the game at the device's pixel density and remove desktop-only instructions. */
+@media (max-width: 520px) {
+  #level1 .town-desktop-help { display: none !important; }
+}
+
 </style></head>
 <body><div id="snowbg"></div><main>
 <header><span>Зимнее приключение</span><div class="seal">✦</div><span>Для Жени</span></header>
@@ -379,7 +385,7 @@ footer{margin-top:auto;text-align:center;padding-top:35px;color:#829286;font:9px
   </div>
   <button class="town-action" id="townInteract" onclick="townInteract()">Поговорить / Осмотреть</button>
  </div>
- <p class="town-help">Компьютер: WASD или стрелки. Телефон: кнопки управления. Подойди к Боде или магазину и нажми E.</p>
+ <p class="town-help town-desktop-help">Компьютер: WASD или стрелки. Телефон: кнопки управления. Подойди к Боде или магазину и нажми E.</p>
  <div class="town-collection" id="townCollection"><span>Твоя коллекция:</span><span id="townCollectionItems">Пока пуста</span></div>
  <p class="town-help">Внутри магазина нажимай на витрины, чтобы собирать конкретные находки. Можно вернуться на улицу в любой момент.</p>
  <button class="btn" id="level1next" disabled onclick="startDiscovery()">Продолжить приключение</button>
@@ -649,7 +655,7 @@ function initPhaserTown(){
     });
    });
    // Бодя — спутник: он не имеет физической коллизии и никогда не блокирует Женю.
-   this.cameras.main.setBounds(0,0,W,H);this.cameras.main.startFollow(this.player,true,.10,.10);this.cameras.main.setZoom(Math.min(Math.max(this.scale.width/720,.65),.90));
+   this.cameras.main.setBounds(0,0,W,H);this.cameras.main.startFollow(this.player,true,.10,.10);this.cameras.main.setZoom(Math.min(this.scale.width/720,.90));
    this.cursors=this.input.keyboard.createCursorKeys();this.keys=this.input.keyboard.addKeys('W,A,S,D,E');
    this.input.keyboard.on('keydown-E',()=>townInteract());
    // mobile directional buttons use the same movement state
@@ -784,7 +790,7 @@ function initPhaserTown(){
    this.outsideObjects.forEach(o=>o.setVisible(true));
    this.inShop=false;this.currentShopId=null;
    this.cameras.main.setBounds(0,0,1120,747);
-   this.cameras.main.setZoom(Math.min(Math.max(this.scale.width/720,.65),.90));
+   this.cameras.main.setZoom(Math.min(this.scale.width/720,.90));
    this.cameras.main.startFollow(this.player,true,.08,.08);
    const interact=document.getElementById('townInteract');
    if(interact)interact.style.visibility='visible';
@@ -843,7 +849,7 @@ function initPhaserTown(){
    this.flakes.forEach(f=>{f.y+=.55;if(f.y>747){f.y=0;f.x=Phaser.Math.Between(0,1120)}});
   }
  }
- phaserGame=new Phaser.Game({type:Phaser.AUTO,parent:'phaserTown',width:720,height:440,resolution:Math.min(window.devicePixelRatio||1,3),backgroundColor:'#a9c4c1',physics:{default:'arcade',arcade:{debug:false}},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[WinterTown]});
+ phaserGame=new Phaser.Game({type:Phaser.AUTO,parent:'phaserTown',width:720,height:440,resolution:Math.min(window.devicePixelRatio||1,3),render:{antialias:true,roundPixels:false},backgroundColor:'#a9c4c1',physics:{default:'arcade',arcade:{debug:false}},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[WinterTown]});
 }
 function chooseTownShop(id){
  const shop=townShops.find(x=>x.id===id);if(!shop)return;
