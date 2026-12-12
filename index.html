@@ -31,6 +31,31 @@ p{font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 18px}
 .giftbox{width:150px;height:105px;margin:18px auto 4px;position:relative;cursor:pointer;transition:transform .3s}.giftbox:active{transform:scale(.96)}.boxbody{position:absolute;bottom:0;left:10px;width:130px;height:78px;background:var(--box,#a63f43);border:2px solid #ffffff30;border-radius:5px;box-shadow:0 12px 20px #0005}.lid{position:absolute;top:17px;left:3px;width:144px;height:23px;background:var(--lid,#c65a5d);border-radius:4px;z-index:2;transition:transform .7s}.ribbon{position:absolute;left:67px;bottom:0;width:16px;height:78px;background:var(--ribbon,#e8c77d);z-index:3}.bow{position:absolute;top:0;left:56px;font-size:39px;z-index:4}.giftbox.open .lid{transform:translateY(-45px) rotate(-12deg)}
 .result{border:1px solid #e7c77d55;border-radius:18px;padding:18px;margin:13px 0;background:#ffffff08}.result .emoji{font-size:34px}.result h3{font-size:21px;font-weight:normal;color:var(--gold);margin:8px 0}.result p{font-size:14px;margin:0}.result small{color:#b7c2b6;font:11px Arial,sans-serif;letter-spacing:1px}
 .footer{margin-top:auto;padding-top:45px;text-align:center;color:#89988c;font:10px Arial,sans-serif;letter-spacing:1.4px}
+
+/* Праздничная витрина и карточки выбора */
+.wish-intro{display:flex;align-items:center;gap:12px;margin:12px 0 18px;padding:13px 15px;border:1px solid #e7c77d45;border-radius:16px;background:linear-gradient(120deg,#ffffff0d,#d9b66b0c)}
+.wish-intro .spark{font-size:27px}
+.wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.wish-card{position:relative;overflow:hidden;min-height:166px;border:1px solid #e7c77d42;border-radius:18px;padding:0;background:linear-gradient(145deg,#294436,#14251e);color:var(--cream);text-align:left;cursor:pointer;box-shadow:0 9px 22px #0003;transition:transform .22s,border-color .22s,box-shadow .22s}
+.wish-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 15%,#e7c77d28,transparent 45%);pointer-events:none}
+.wish-card:active{transform:scale(.97)}
+.wish-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px #e7c77d45,0 12px 28px #0005;transform:translateY(-2px)}
+.wish-card.selected:after{content:"✓";position:absolute;top:10px;right:10px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#17231b;font:bold 14px Arial}
+.wish-art{height:100px;display:grid;place-items:center;font-size:49px;text-shadow:0 8px 18px #0008;position:relative}
+.wish-art:after{content:"";position:absolute;width:88px;height:68px;border-radius:50%;background:#e7c77d12;filter:blur(14px);z-index:0}
+.wish-art span{position:relative;z-index:1}
+.wish-info{position:relative;padding:0 13px 14px}
+.wish-info b{display:block;color:#f3d99e;font:15px Georgia;margin-bottom:5px}
+.wish-info small{font:11px Arial;color:#c3cabb;line-height:1.35}
+.pick-count{font:12px Arial;color:var(--gold);letter-spacing:.8px;text-align:center;margin:8px 0}
+.result{position:relative;overflow:hidden;border:1px solid #d9b66b75;border-radius:20px;padding:19px;margin:14px 0;background:linear-gradient(135deg,#213b2d,#12231b 75%);box-shadow:0 12px 30px #0004}
+.result:before{content:"";position:absolute;right:-30px;top:-50px;width:130px;height:130px;border-radius:50%;background:#e7c77d12}
+.result .emoji{font-size:43px;margin:8px 0;text-shadow:0 8px 18px #0007}
+.result h3{font-size:22px;position:relative}
+.result .btn{position:relative}
+.result small{color:#e7c77d}
+.result .result-kicker{font:10px Arial;letter-spacing:1.7px;color:#c9b78d;text-transform:uppercase}
+
 @media(max-width:420px){main{padding:18px 15px 38px}.panel{padding:20px}.choices{gap:8px}.choice{padding:13px 10px;font-size:14px}}
 </style>
 </head>
@@ -116,23 +141,21 @@ p{font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 18px}
 
  <section class="screen" id="game">
   <div class="stage-tag">Секретное задание · Для моей Жени</div>
-  <h2>Собери свой новогодний подарок</h2>
-  <p>Я приготовил для тебя коробочку. Выбери упаковку, ленточку и бантик — пусть она будет такой же особенной, как ты.</p>
-  <div class="giftbox" id="giftbox" onclick="openGift()"><div class="lid"></div><div class="boxbody"></div><div class="ribbon"></div><div class="bow">🎀</div></div>
-  <p style="text-align:center;font-size:13px">Нажми на варианты, чтобы украсить коробочку.</p>
-  <div class="wrap-options">
-   <button class="wrap selected" onclick="decorate('box','#a63f43','#c65a5d',this)"><b>🎄</b>Рождество</button>
-   <button class="wrap" onclick="decorate('box','#274c3b','#3c7052',this)"><b>🌲</b>Лесная</button>
-   <button class="wrap" onclick="decorate('box','#b88aaf','#d6a9c8',this)"><b>🌸</b>Нежная</button>
+  <div class="eyebrow">Раунд-сюрприз от Даниила</div>
+  <h2>Тайная витрина желаний</h2>
+  <p>Моя девочка, представь, что перед тобой витрина с красивыми вещами. Не думай слишком долго — выбери <span class="gold">три карточки</span>, на которые первым делом упал взгляд.</p>
+  <div class="wish-intro"><span class="spark">✧</span><p style="font-size:14px;margin:0">Это маленькая игра на интуицию. Твои выборы помогут мне лучше понять, что тебе нравится.</p></div>
+  <div class="pick-count" id="pickCount">ВЫБРАНО: 0 ИЗ 3</div>
+  <div class="wish-grid" id="wishGrid">
+   <button class="wish-card" data-cat="jewelry" onclick="pickWish(this)"><div class="wish-art"><span>💎</span></div><div class="wish-info"><b>Маленькое сияние</b><small>Украшения, которые хочется рассматривать</small></div></button>
+   <button class="wish-card" data-cat="beauty" onclick="pickWish(this)"><div class="wish-art"><span>🌹</span></div><div class="wish-info"><b>Аромат настроения</b><small>Парфюм и красивые ритуалы ухода</small></div></button>
+   <button class="wish-card" data-cat="clothes" onclick="pickWish(this)"><div class="wish-art"><span>🧥</span></div><div class="wish-info"><b>Новый образ</b><small>Одежда, в которой чувствуешь себя собой</small></div></button>
+   <button class="wish-card" data-cat="bags" onclick="pickWish(this)"><div class="wish-art"><span>👜</span></div><div class="wish-info"><b>Стильная деталь</b><small>Сумки и аксессуары на каждый день</small></div></button>
+   <button class="wish-card" data-cat="shoes" onclick="pickWish(this)"><div class="wish-art"><span>👢</span></div><div class="wish-info"><b>Та самая пара</b><small>Красивая обувь для новых прогулок</small></div></button>
+   <button class="wish-card" data-cat="beauty" onclick="pickWish(this)"><div class="wish-art"><span>🫧</span></div><div class="wish-info"><b>Время для себя</b><small>Уходовая косметика и приятные мелочи</small></div></button>
   </div>
-  <div class="wrap-options">
-   <button class="wrap selected" onclick="decorate('ribbon','#e8c77d',null,this)"><b>✨</b>Золотая</button>
-   <button class="wrap" onclick="decorate('ribbon','#e8e1d4',null,this)"><b>🤍</b>Молочная</button>
-   <button class="wrap" onclick="decorate('ribbon','#c98c9b',null,this)"><b>🎀</b>Розовая</button>
-  </div>
-  <button class="btn" onclick="openGift()">Открыть коробочку</button>
-  <p id="gameMessage" class="note" style="display:none">Ну вот, моя девочка! Посмотри, какая красота у тебя получилась. А я пока не собираюсь раскрывать все свои секреты 😉</p>
-  <button class="btn secondary" id="gameNext" style="display:none" onclick="go('letter3',72)">Что дальше?</button>
+  <p id="wishHint" class="note">Можно передумать: просто нажми на выбранную карточку ещё раз.</p>
+  <button class="btn" id="wishNext" disabled onclick="finishWishGame()">Мои три желания выбраны</button>
  </section>
 
  <section class="screen" id="letter3">
@@ -196,12 +219,29 @@ function go(id,p){document.querySelectorAll('.screen').forEach(s=>s.classList.re
 function answer(btn,id){document.querySelectorAll('#'+id+' .choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');state.answers[id]=btn.dataset; if(btn.dataset.cat)state.score[btn.dataset.cat]=(state.score[btn.dataset.cat]||0)+2;document.getElementById('next'+id.slice(1)).disabled=false}
 function decorate(type,a,b,btn){btn.parentElement.querySelectorAll('.wrap').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');if(type==='box'){document.getElementById('giftbox').style.setProperty('--box',a);document.getElementById('giftbox').style.setProperty('--lid',b)}else document.getElementById('giftbox').style.setProperty('--ribbon',a)}
 function openGift(){if(state.opened)return;state.opened=true;document.getElementById('giftbox').classList.add('open');document.getElementById('gameMessage').style.display='block';document.getElementById('gameNext').style.display='block'}
+
+function pickWish(btn){
+ const cat=btn.dataset.cat;
+ if(btn.classList.contains('selected')){
+  btn.classList.remove('selected');
+  state.wishPicks=(state.wishPicks||[]).filter(x=>x!==btn);
+ }else{
+  state.wishPicks=state.wishPicks||[];
+  if(state.wishPicks.length>=3){document.getElementById('wishHint').textContent='Три карточки уже выбраны, моя девочка. Убери одну, если хочешь поменять выбор.';return}
+  btn.classList.add('selected');state.wishPicks.push(btn);
+ }
+ document.getElementById('pickCount').textContent='ВЫБРАНО: '+(state.wishPicks||[]).length+' ИЗ 3';
+ document.getElementById('wishNext').disabled=(state.wishPicks||[]).length!==3;
+ document.getElementById('wishHint').textContent=(state.wishPicks||[]).length===3?'Вот это уже три отличные подсказки! Нажимай дальше ❤️':'Можно передумать: просто нажми на выбранную карточку ещё раз.';
+}
+function finishWishGame(){
+ (state.wishPicks||[]).forEach(btn=>{state.score[btn.dataset.cat]=(state.score[btn.dataset.cat]||0)+4});
+ go('letter3',72);
+}
+
 function showResults(){
- const order=Object.entries(state.score).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
- const first=order[0]||'beauty', second=order[1]||'jewelry';
- let third=Object.keys(names).find(x=>x!==first&&x!==second)||'shoes';
- // The later answers fine-tune the suggestions without forcing a category.
- if(state.answers.q3?.cat)state.score[state.answers.q3.cat]+=1;
+ // Учитываем прямой ответ о том, что хочется обновить.
+ if(state.answers.q3?.cat)state.score[state.answers.q3.cat]+=2;
  const finalOrder=Object.entries(state.score).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  const picks=[finalOrder[0],finalOrder[1],finalOrder[2]];
  state.picks=picks.map((cat,i)=>({cat,item:details[cat][i===0?0:1]}));
