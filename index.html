@@ -1,307 +1,219 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172b28">
-<title>Новогоднее желание ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251e">
+<title>Секретное новогоднее желание</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg:#142722; --gold:#e8c78b; --cream:#fff8ed;
-  --muted:#c9c1b2; --card:#203b32;
-}
-*{box-sizing:border-box}
-body{
- margin:0; min-height:100vh; color:var(--cream);
- background:radial-gradient(ellipse at 50% 0%,#345344 0%,#172e27 48%,#101e1b 100%);
- font-family:Manrope,Arial,sans-serif; overflow-x:hidden;
-}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.flake{position:absolute;top:-20px;color:#fff;opacity:.65;animation:fall linear infinite}
+:root{--bg:#0b1915;--panel:#142820;--panel2:#1b3429;--gold:#e7c77d;--cream:#fff5df;--muted:#c4cbbd;--rose:#d99a9a;--line:#ffffff20}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,#34543d 0,#14271f 42%,#091510 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:53px 53px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.flake{position:absolute;top:-15px;color:#fff;opacity:.65;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-main{position:relative;z-index:1;max-width:520px;margin:auto;padding:28px 19px 45px;min-height:100vh}
-.top{text-align:center;color:var(--gold);font-size:12px;letter-spacing:4px;margin:10px 0 30px}
-h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600}
-h1{font-size:clamp(38px,10vw,58px);line-height:1.08;margin:18px 0}
-h2{font-size:31px;line-height:1.2;margin:12px 0}
-p{color:var(--muted);line-height:1.7;font-size:14px}
-.center{text-align:center}
-.ornament{font-size:48px;margin:18px 0}
-.gold{color:var(--gold)}
-.panel{
- background:linear-gradient(145deg,rgba(44,75,61,.95),rgba(27,49,41,.96));
- border:1px solid rgba(232,199,139,.25);border-radius:24px;
- padding:25px 20px;box-shadow:0 18px 55px #0003;
-}
-.btn{
- border:1px solid rgba(232,199,139,.45);background:var(--gold);
- color:#26372d;padding:16px 20px;border-radius:14px;
- width:100%;font:700 14px Manrope;cursor:pointer;margin-top:12px;
- transition:.2s;
-}
-.btn:active,.option:active{transform:scale(.98)}
-.btn.secondary{background:transparent;color:var(--gold)}
-.options{display:grid;gap:11px;margin-top:23px}
-.option{
- width:100%;text-align:left;padding:17px 15px;border-radius:15px;
- color:var(--cream);background:#ffffff09;border:1px solid #ffffff24;
- font:500 14px Manrope;cursor:pointer;transition:.2s;
-}
-.option:hover{border-color:var(--gold);background:#e8c78b12}
-.option span{font-size:22px;margin-right:12px;vertical-align:middle}
-.progress{height:4px;background:#ffffff20;border-radius:9px;margin:20px 0 27px;overflow:hidden}
-.bar{height:100%;background:var(--gold);width:0;transition:.3s}
-.step{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-.small{font-size:12px;color:#b9b9a9}
-.hidden{display:none!important}
-.gifts{display:grid;gap:13px;margin-top:22px}
-.gift{
- background:#ffffff09;border:1px solid #e8c78b50;border-radius:17px;
- padding:18px;text-align:left;cursor:pointer;color:var(--cream);
-}
-.gift.selected{background:#e8c78b20;border:2px solid var(--gold)}
-.gift .emoji{font-size:29px}
-.gift strong{display:block;margin:9px 0 5px;color:var(--gold)}
-.gift small{color:var(--muted);line-height:1.5}
-.tag{font-size:10px;letter-spacing:1px;color:#e8c78b}
-footer{text-align:center;color:#a9b1a7;font-size:11px;margin-top:30px}
+main{position:relative;z-index:1;width:min(720px,100%);margin:auto;padding:24px 18px 55px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.seal{border:1px solid #e7c77d70;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:18px}
+.progress{height:3px;background:#ffffff18;margin:24px 0 30px;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b58a48,var(--gold));transition:width .5s}
+.screen{display:none;animation:appear .5s ease}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(36px,8vw,58px);font-weight:normal;line-height:1.05;margin:0 0 20px}h2{font-size:clamp(27px,6vw,38px);font-weight:normal;line-height:1.12;margin:0 0 16px}
+p{font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+.gold{color:var(--gold)}.signature{font-style:italic;color:var(--gold);margin-top:24px}
+.panel{background:linear-gradient(145deg,#1a3429ed,#10221bed);border:1px solid #e7c77d35;border-radius:22px;padding:24px;box-shadow:0 18px 55px #0005;margin:20px 0}
+.btn{appearance:none;border:0;border-radius:999px;padding:16px 23px;background:linear-gradient(135deg,#f0d99e,#c69c55);color:#1b2118;font: bold 14px Arial,sans-serif;letter-spacing:.4px;cursor:pointer;width:100%;margin-top:12px;transition:transform .2s,filter .2s}.btn:active{transform:scale(.98)}.btn.secondary{background:transparent;color:var(--cream);border:1px solid #e7c77d75}.btn:disabled{opacity:.4;cursor:default}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:22px 0}.choice{border:1px solid var(--line);border-radius:15px;padding:16px 13px;background:#ffffff08;color:var(--cream);font:15px Georgia;cursor:pointer;text-align:left;min-height:76px;transition:.2s}.choice span{display:block;font-size:23px;margin-bottom:8px}.choice.selected{border-color:var(--gold);background:#d9b66b20;box-shadow:inset 0 0 0 1px #d9b66b50}
+.note{font-size:14px;color:#b8c3b7;font-style:italic;border-left:2px solid var(--gold);padding:4px 0 4px 14px;margin:22px 0}
+.stage-tag{display:inline-block;border:1px solid #e7c77d60;border-radius:30px;padding:7px 12px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:1.5px;margin-bottom:20px}
+.gift-preview{font-size:74px;text-align:center;padding:18px 0 8px;filter:drop-shadow(0 10px 18px #0008)}
+.wrap-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.wrap{border:1px solid var(--line);background:#ffffff08;color:var(--cream);border-radius:14px;padding:13px 6px;cursor:pointer;font:13px Arial}.wrap b{display:block;font-size:30px;margin-bottom:8px}.wrap.selected{border-color:var(--gold);background:#d9b66b20}
+.giftbox{width:150px;height:105px;margin:18px auto 4px;position:relative;cursor:pointer;transition:transform .3s}.giftbox:active{transform:scale(.96)}.boxbody{position:absolute;bottom:0;left:10px;width:130px;height:78px;background:var(--box,#a63f43);border:2px solid #ffffff30;border-radius:5px;box-shadow:0 12px 20px #0005}.lid{position:absolute;top:17px;left:3px;width:144px;height:23px;background:var(--lid,#c65a5d);border-radius:4px;z-index:2;transition:transform .7s}.ribbon{position:absolute;left:67px;bottom:0;width:16px;height:78px;background:var(--ribbon,#e8c77d);z-index:3}.bow{position:absolute;top:0;left:56px;font-size:39px;z-index:4}.giftbox.open .lid{transform:translateY(-45px) rotate(-12deg)}
+.result{border:1px solid #e7c77d55;border-radius:18px;padding:18px;margin:13px 0;background:#ffffff08}.result .emoji{font-size:34px}.result h3{font-size:21px;font-weight:normal;color:var(--gold);margin:8px 0}.result p{font-size:14px;margin:0}.result small{color:#b7c2b6;font:11px Arial,sans-serif;letter-spacing:1px}
+.footer{margin-top:auto;padding-top:45px;text-align:center;color:#89988c;font:10px Arial,sans-serif;letter-spacing:1.4px}
+@media(max-width:420px){main{padding:18px 15px 38px}.panel{padding:20px}.choices{gap:8px}.choice{padding:13px 10px;font-size:14px}}
 </style>
 </head>
 <body>
 <div id="snow"></div>
 <main>
-<div class="top">✦ NEW YEAR • 2027 ✦</div>
+ <div class="top"><span>Тайное послание</span><div class="seal">✦</div><span>Для Жени</span></div>
+ <div class="progress"><span id="bar"></span></div>
 
-<section id="welcome" class="center">
- <div class="ornament">🎄</div>
- <div class="step">Маленькое новогоднее приключение</div>
- <h1>Новогоднее<br><span class="gold">желание</span></h1>
- <p>У меня для тебя есть небольшая игра.<br>
- Отвечай так, как подсказывает сердце.<br>
- Здесь нет правильных или неправильных ответов ❤️</p>
- <div class="panel" style="margin-top:25px">
-  <div style="font-size:34px">🎁</div>
-  <h2 style="font-size:25px">Готова узнать своё желание?</h2>
-  <p>В конце тебя будут ждать три варианта.</p>
-  <button class="btn" onclick="start()">Начать игру ✨</button>
- </div>
- <footer>Создано с теплом и любовью ❤️</footer>
-</section>
+ <section class="screen active" id="intro">
+  <div class="eyebrow">Одна маленькая тайна к Новому году</div>
+  <h1>Привет,<br><span class="gold">моя Женя.</span></h1>
+  <p>Я кое-что задумал к Новому году. Но просто так раскрывать свои планы не собираюсь.</p>
+  <p>Поэтому приготовил для тебя небольшое приключение. Здесь будут загадки, маленькие задания и несколько вопросов. Отвечай так, как подсказывает сердце.</p>
+  <div class="panel"><div class="gift-preview">🎁</div><p style="text-align:center;margin:0">Обещаю: в конце тебя будет ждать кое-что приятное.</p></div>
+  <button class="btn" onclick="go('letter1',8)">Открыть моё послание</button>
+  <div class="signature">С любовью, твой Даниил ❤️</div>
+ </section>
 
-<section id="quiz" class="hidden">
- <div class="step" id="step">ВОПРОС 1</div>
- <div class="progress"><div class="bar" id="bar"></div></div>
- <div class="panel">
-  <h2 id="question"></h2>
-  <p id="hint"></p>
-  <div class="options" id="options"></div>
- </div>
- <div class="center small" style="margin-top:20px">Выбирай то, что действительно нравится ✨</div>
-</section>
+ <section class="screen" id="letter1">
+  <div class="stage-tag">Глава первая · Знакомство с желаниями</div>
+  <div class="eyebrow">Моя девочка, начнём издалека</div>
+  <h2>Если бы у тебя был свободный день…</h2>
+  <p>…и можно было бы порадовать себя чем угодно, что принесло бы тебе больше всего удовольствия?</p>
+  <div class="choices" id="q1">
+   <button class="choice" data-cat="beauty" onclick="answer(this,'q1')"><span>🧴</span>Устроить себе день красоты</button>
+   <button class="choice" data-cat="clothes" onclick="answer(this,'q1')"><span>👗</span>Обновить гардероб</button>
+   <button class="choice" data-cat="jewelry" onclick="answer(this,'q1')"><span>💍</span>Выбрать красивое украшение</button>
+   <button class="choice" data-cat="bags" onclick="answer(this,'q1')"><span>👜</span>Найти стильный аксессуар</button>
+  </div>
+  <button class="btn" id="next1" disabled onclick="go('q2',20)">Продолжить</button>
+ </section>
 
-<section id="result" class="hidden center">
- <div class="ornament">✨</div>
- <div class="step">ТВОЁ НОВОГОДНЕЕ ЖЕЛАНИЕ</div>
- <h2>Кажется, мы нашли кое-что интересное!</h2>
- <p>Судя по твоим ответам, вот три подарка, которые могут тебе понравиться.</p>
- <div class="gifts" id="gifts"></div>
- <p class="small">Выбери тот, который хочется получить больше всего.</p>
- <button class="btn" id="share" onclick="shareResult()" disabled>Выбрать подарок</button>
- <button class="btn secondary" onclick="restart()">Пройти ещё раз</button>
-</section>
+ <section class="screen" id="q2">
+  <div class="stage-tag">Глава первая · Ещё одна подсказка</div>
+  <h2>Какой стиль тебе ближе?</h2>
+  <p>Мне нравится узнавать, что тебе по-настоящему нравится. Выбирай не то, что модно, а то, в чём ты чувствуешь себя собой.</p>
+  <div class="choices" id="q2">
+   <button class="choice" data-style="classic" onclick="answer(this,'q2')"><span>✨</span>Элегантно и со вкусом</button>
+   <button class="choice" data-style="soft" onclick="answer(this,'q2')"><span>🌷</span>Нежно и утончённо</button>
+   <button class="choice" data-style="bold" onclick="answer(this,'q2')"><span>🖤</span>Ярко и заметно</button>
+   <button class="choice" data-style="casual" onclick="answer(this,'q2')"><span>☁️</span>Удобно и на каждый день</button>
+  </div>
+  <button class="btn" id="next2" disabled onclick="go('letter2',32)">Дальше</button>
+ </section>
 
-<section id="finish" class="hidden center">
- <div class="ornament">🎁</div>
- <div class="step">ТВОЙ ВЫБОР ПРИНЯТ</div>
- <h1 style="font-size:42px">Вот это желание! ❤️</h1>
- <div class="panel">
-  <p>Твой выбор:</p>
-  <h2 class="gold" id="chosen"></h2>
-  <p>Спасибо, что прошла игру. Твоё желание теперь можно отправить тому, кто должен его исполнить 😉</p>
- </div>
- <button class="btn" onclick="shareResult()">Отправить результат ❤️</button>
- <button class="btn secondary" onclick="restart()">Начать заново</button>
-</section>
+ <section class="screen" id="letter2">
+  <div class="eyebrow">Небольшая пауза от Даниила</div>
+  <h2>Знаешь, что я люблю?</h2>
+  <p>Замечать, как у тебя загораются глаза, когда тебе что-то действительно нравится. Поэтому не торопись. Сегодня можно немного покапризничать — я разрешаю 😉</p>
+  <div class="panel"><div class="gift-preview">❄️</div><p style="text-align:center;margin:0">А теперь заглянем в твою маленькую зимнюю историю.</p></div>
+  <button class="btn" onclick="go('q3',40)">Я готова</button>
+  <div class="signature">Твой Даниил</div>
+ </section>
+
+ <section class="screen" id="q3">
+  <div class="stage-tag">Глава вторая · Маленькие секреты</div>
+  <h2>Что давно хочется обновить?</h2>
+  <p>Может быть, есть вещь, на которую ты давно заглядываешься?</p>
+  <div class="choices" id="q3">
+   <button class="choice" data-cat="jewelry" onclick="answer(this,'q3')"><span>💎</span>Украшения</button>
+   <button class="choice" data-cat="beauty" onclick="answer(this,'q3')"><span>💄</span>Парфюм или косметику</button>
+   <button class="choice" data-cat="clothes" onclick="answer(this,'q3')"><span>🧥</span>Одежду</button>
+   <button class="choice" data-cat="bags" onclick="answer(this,'q3')"><span>👛</span>Сумку или аксессуар</button>
+   <button class="choice" data-cat="shoes" onclick="answer(this,'q3')"><span>👢</span>Красивую обувь</button>
+   <button class="choice" data-cat="beauty" onclick="answer(this,'q3')"><span>🫧</span>Уход за собой</button>
+  </div>
+  <button class="btn" id="next3" disabled onclick="go('q4',50)">Продолжить</button>
+ </section>
+
+ <section class="screen" id="q4">
+  <div class="stage-tag">Глава вторая · Цвета и настроение</div>
+  <h2>Какие оттенки чаще выбираешь?</h2>
+  <p>Представь, что выбираешь вещь прямо сейчас. К каким цветам потянешься первой?</p>
+  <div class="choices" id="q4">
+   <button class="choice" data-color="light" onclick="answer(this,'q4')"><span>🤍</span>Светлые и нежные</button>
+   <button class="choice" data-color="dark" onclick="answer(this,'q4')"><span>🖤</span>Чёрный и глубокие</button>
+   <button class="choice" data-color="warm" onclick="answer(this,'q4')"><span>🤎</span>Тёплые и природные</button>
+   <button class="choice" data-color="bright" onclick="answer(this,'q4')"><span>❤️</span>Яркие и выразительные</button>
+  </div>
+  <button class="btn" id="next4" disabled onclick="go('game',60)">К следующей загадке</button>
+ </section>
+
+ <section class="screen" id="game">
+  <div class="stage-tag">Секретное задание · Для моей Жени</div>
+  <h2>Собери свой новогодний подарок</h2>
+  <p>Я приготовил для тебя коробочку. Выбери упаковку, ленточку и бантик — пусть она будет такой же особенной, как ты.</p>
+  <div class="giftbox" id="giftbox" onclick="openGift()"><div class="lid"></div><div class="boxbody"></div><div class="ribbon"></div><div class="bow">🎀</div></div>
+  <p style="text-align:center;font-size:13px">Нажми на варианты, чтобы украсить коробочку.</p>
+  <div class="wrap-options">
+   <button class="wrap selected" onclick="decorate('box','#a63f43','#c65a5d',this)"><b>🎄</b>Рождество</button>
+   <button class="wrap" onclick="decorate('box','#274c3b','#3c7052',this)"><b>🌲</b>Лесная</button>
+   <button class="wrap" onclick="decorate('box','#b88aaf','#d6a9c8',this)"><b>🌸</b>Нежная</button>
+  </div>
+  <div class="wrap-options">
+   <button class="wrap selected" onclick="decorate('ribbon','#e8c77d',null,this)"><b>✨</b>Золотая</button>
+   <button class="wrap" onclick="decorate('ribbon','#e8e1d4',null,this)"><b>🤍</b>Молочная</button>
+   <button class="wrap" onclick="decorate('ribbon','#c98c9b',null,this)"><b>🎀</b>Розовая</button>
+  </div>
+  <button class="btn" onclick="openGift()">Открыть коробочку</button>
+  <p id="gameMessage" class="note" style="display:none">Ну вот, моя девочка! Посмотри, какая красота у тебя получилась. А я пока не собираюсь раскрывать все свои секреты 😉</p>
+  <button class="btn secondary" id="gameNext" style="display:none" onclick="go('letter3',72)">Что дальше?</button>
+ </section>
+
+ <section class="screen" id="letter3">
+  <div class="eyebrow">От меня — тебе</div>
+  <h2>Мы почти у цели, любимая.</h2>
+  <p>Я уже собрал несколько подсказок. Осталось совсем немного, чтобы понять, что именно сможет тебя порадовать.</p>
+  <p>И помни: здесь нет неправильных ответов. Я хочу, чтобы ты выбрала то, чего действительно хочется тебе.</p>
+  <div class="signature">Обнимаю. Твой Даниил ❤️</div>
+  <button class="btn" onclick="go('q5',78)">Продолжить наше приключение</button>
+ </section>
+
+ <section class="screen" id="q5">
+  <div class="stage-tag">Глава третья · Последние подсказки</div>
+  <h2>Если это украшение…</h2>
+  <p>Какой металл тебе обычно нравится больше?</p>
+  <div class="choices" id="q5">
+   <button class="choice" data-metal="gold" onclick="answer(this,'q5')"><span>🌟</span>Золото</button>
+   <button class="choice" data-metal="silver" onclick="answer(this,'q5')"><span>🌙</span>Серебро</button>
+   <button class="choice" data-metal="both" onclick="answer(this,'q5')"><span>💫</span>Нравятся оба</button>
+   <button class="choice" data-metal="none" onclick="answer(this,'q5')"><span>🤍</span>Не принципиально</button>
+  </div>
+  <button class="btn" id="next5" disabled onclick="go('q6',86)">Ещё один вопрос</button>
+ </section>
+
+ <section class="screen" id="q6">
+  <div class="stage-tag">Глава третья · Самое важное</div>
+  <h2>Каким должен быть подарок?</h2>
+  <p>Представь, что уже держишь его в руках. Что тебе ближе?</p>
+  <div class="choices" id="q6">
+   <button class="choice" data-vibe="daily" onclick="answer(this,'q6')"><span>☀️</span>На каждый день</button>
+   <button class="choice" data-vibe="special" onclick="answer(this,'q6')"><span>🌙</span>Для особенных случаев</button>
+   <button class="choice" data-vibe="useful" onclick="answer(this,'q6')"><span>🌿</span>Практичный и нужный</button>
+   <button class="choice" data-vibe="wow" onclick="answer(this,'q6')"><span>✨</span>Чтобы дух захватило!</button>
+  </div>
+  <button class="btn" id="next6" disabled onclick="showResults()">Кажется, я всё понял…</button>
+ </section>
+
+ <section class="screen" id="final">
+  <div class="eyebrow">Тайна раскрыта</div>
+  <h1>Для тебя,<br><span class="gold">моя Женя.</span></h1>
+  <p>Ну что, любимая, кажется, я уже близок к разгадке. Я подготовил для тебя три направления подарка. Но окончательное решение, конечно, оставляю за тобой.</p>
+  <div id="results"></div>
+  <p class="note">Выбери тот вариант, который откликается больше всего. Это не заказ в магазине — это твоя подсказка мне ❤️</p>
+  <button class="btn" onclick="sendChoice()">Отправить мой выбор Даниилу</button>
+  <button class="btn secondary" onclick="copyChoice()">Скопировать ответ</button>
+  <div class="signature">Женя, я очень надеюсь, что ты выбрала именно то, о чём мечтала. Но знай: самое большое моё желание — видеть твою улыбку.<br><br>С любовью, твой Даниил ❤️</div>
+ </section>
+ <div class="footer">СОЗДАНО С ЛЮБОВЬЮ · НОВЫЙ ГОД</div>
 </main>
-
 <script>
-const questions = [
- {
-  title:"Что обычно больше всего радует тебя в подарках?",
-  hint:"Выбери то, что ближе именно тебе.",
-  answers:[
-   ["💍","Красивые украшения","jewelry"],
-   ["🌸","Приятный аромат и уход за собой","beauty"],
-   ["👗","Красивая одежда","clothes"],
-   ["👜","Сумки и аксессуары","bags"],
-   ["👠","Красивая обувь","shoes"]
-  ]
- },
- {
-  title:"Какой стиль тебе ближе?",
-  hint:"Представь вещь, которую хотелось бы носить часто.",
-  answers:[
-   ["✨","Нежный и элегантный","elegant"],
-   ["🖤","Сдержанный и минималистичный","minimal"],
-   ["💎","Яркий и заметный","bold"],
-   ["🌷","Нежный, женственный","feminine"]
-  ]
- },
- {
-  title:"Какие цвета чаще выбираешь?",
-  hint:"Твой привычный гардероб или любимые оттенки.",
-  answers:[
-   ["🤍","Белый, бежевый, молочный","light"],
-   ["🖤","Чёрный, серый, графитовый","dark"],
-   ["🤎","Коричневый, карамельный","warm"],
-   ["❤️","Яркие и насыщенные","bright"]
-  ]
- },
- {
-  title:"Что для тебя важнее всего?",
-  hint:"У каждой вещи есть своя особенность.",
-  answers:[
-   ["🌟","Чтобы выглядело красиво","beauty"],
-   ["🤍","Чтобы было практично","practical"],
-   ["💫","Чтобы было особенным","special"],
-   ["🌿","Чтобы подходило ко всему","versatile"]
-  ]
- },
- {
-  title:"Какой подарок ты бы выбрала для себя?",
-  hint:"Не думай слишком долго.",
-  answers:[
-   ["💍","То, что можно носить каждый день","jewelry"],
-   ["🌺","То, что делает уход приятнее","beauty"],
-   ["👚","Новую любимую вещь в гардероб","clothes"],
-   ["👜","Стильную сумку","bags"],
-   ["👢","Красивую пару обуви","shoes"]
-  ]
- },
- {
-  title:"Какой характер у идеального подарка?",
-  hint:"Последний штрих перед подбором.",
-  answers:[
-   ["🌸","Нежный и аккуратный","elegant"],
-   ["💎","Роскошный и эффектный","bold"],
-   ["🤎","Уютный и универсальный","practical"],
-   ["✨","Необычный и запоминающийся","special"]
-  ]
- }
-];
-
-const catalog = {
- jewelry:[
-  ["💍","Изящное кольцо","Лаконичное украшение на каждый день."],
-  ["📿","Цепочка с подвеской","Нежное украшение, которое дополнит образ."],
-  ["✨","Браслет","Элегантный аксессуар на запястье."]
- ],
- beauty:[
-  ["🌸","Любимый парфюм","Аромат, который станет частью твоего образа."],
-  ["🧴","Премиальный набор ухода","Приятные средства для ежедневного ухода."],
-  ["💄","Набор косметики","Красивые и полезные средства для макияжа."]
- ],
- clothes:[
-  ["👗","Элегантное платье","Красивая вещь для особенного образа."],
-  ["🧶","Стильный свитер","Уютная вещь на каждый день."],
-  ["🧥","Модная верхняя одежда","Практичная и эффектная деталь гардероба."]
- ],
- bags:[
-  ["👜","Стильная сумка","Аксессуар, который дополнит твои образы."],
-  ["👛","Кошелёк","Красивый и практичный аксессуар."],
-  ["🕶️","Модный аксессуар","Стильная деталь для завершения образа."]
- ],
- shoes:[
-  ["👠","Элегантные туфли","Красивая пара для особенных случаев."],
-  ["👢","Стильные сапоги","Практичная и эффектная обувь."],
-  ["👟","Удобная повседневная обувь","Комфортная пара на каждый день."]
- ]
+const state={answers:{},score:{jewelry:0,beauty:0,clothes:0,bags:0,shoes:0},selected:null,opened:false};
+const names={jewelry:'Украшение',beauty:'Парфюм или косметика',clothes:'Одежда',bags:'Сумка или аксессуар',shoes:'Обувь'};
+const details={
+ jewelry:[['💍','Изящное украшение','Нежное кольцо, цепочка или серьги — вещь, которая будет напоминать о тебе.'],['✨','Украшение с характером','Более заметная деталь, которая красиво завершит образ.']],
+ beauty:[['🌸','Любимый аромат','Парфюм, который будет ассоциироваться с приятными моментами.'],['🧴','Набор для красоты и ухода','Красивый и полезный набор для твоих маленьких ритуалов.']],
+ clothes:[['🧥','Стильная вещь в гардероб','То, что легко сочетать с любимыми образами.'],['🧶','Уютная обновка','Мягкая, приятная вещь для комфорта и настроения.']],
+ bags:[['👜','Красивая сумка','Аксессуар, который пригодится и станет частью твоего стиля.'],['👛','Стильный аксессуар','Небольшая деталь, которая каждый день будет радовать.']],
+ shoes:[['👢','Красивая пара обуви','Та самая пара, в которой хочется отправиться навстречу новому году.'],['👟','Удобная повседневная пара','Комфортная обувь, которую захочется носить часто.']]
 };
-
-let answers=[], index=0, selected=null, chosen=null;
-const $=id=>document.getElementById(id);
-function show(id){
- ["welcome","quiz","result","finish"].forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
- window.scrollTo(0,0);
+function go(id,p){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('bar').style.width=p+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function answer(btn,id){document.querySelectorAll('#'+id+' .choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');state.answers[id]=btn.dataset; if(btn.dataset.cat)state.score[btn.dataset.cat]=(state.score[btn.dataset.cat]||0)+2;document.getElementById('next'+id.slice(1)).disabled=false}
+function decorate(type,a,b,btn){btn.parentElement.querySelectorAll('.wrap').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');if(type==='box'){document.getElementById('giftbox').style.setProperty('--box',a);document.getElementById('giftbox').style.setProperty('--lid',b)}else document.getElementById('giftbox').style.setProperty('--ribbon',a)}
+function openGift(){if(state.opened)return;state.opened=true;document.getElementById('giftbox').classList.add('open');document.getElementById('gameMessage').style.display='block';document.getElementById('gameNext').style.display='block'}
+function showResults(){
+ const order=Object.entries(state.score).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const first=order[0]||'beauty', second=order[1]||'jewelry';
+ let third=Object.keys(names).find(x=>x!==first&&x!==second)||'shoes';
+ // The later answers fine-tune the suggestions without forcing a category.
+ if(state.answers.q3?.cat)state.score[state.answers.q3.cat]+=1;
+ const finalOrder=Object.entries(state.score).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const picks=[finalOrder[0],finalOrder[1],finalOrder[2]];
+ state.picks=picks.map((cat,i)=>({cat,item:details[cat][i===0?0:1]}));
+ const root=document.getElementById('results');root.innerHTML='';
+ state.picks.forEach((p,i)=>{const d=document.createElement('div');d.className='result';d.innerHTML='<small>ВАРИАНТ '+(i+1)+'</small><div class="emoji">'+p.item[0]+'</div><h3>'+p.item[1]+'</h3><p>'+p.item[2]+'</p><button class="btn secondary" onclick="selectGift('+i+',this)">Мне нравится этот вариант</button>';root.appendChild(d)});
+ go('final',100);
 }
-function start(){answers=[];index=0;show("quiz");render()}
-function render(){
- const q=questions[index];
- $("step").textContent=`ВОПРОС ${index+1} ИЗ ${questions.length}`;
- $("bar").style.width=(index/questions.length*100)+"%";
- $("question").textContent=q.title;
- $("hint").textContent=q.hint;
- $("options").innerHTML="";
- q.answers.forEach(a=>{
-  const b=document.createElement("button");
-  b.className="option";
-  b.innerHTML=`<span>${a[0]}</span>${a[1]}`;
-  b.onclick=()=>{answers.push(a[2]);index++;index<questions.length?render():makeResult()};
-  $("options").appendChild(b);
- });
-}
-function makeResult(){
- const counts={jewelry:0,beauty:0,clothes:0,bags:0,shoes:0};
- answers.forEach(a=>{if(counts[a]!==undefined)counts[a]+=3});
- const style=answers.filter(a=>["elegant","minimal","bold","feminine"].includes(a))[0];
- const preferred=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
- const primary=preferred[0];
- const list=[...catalog[primary]];
- const secondary=preferred.find(x=>x!==primary);
- list.push(...catalog[secondary]);
- let final=list.slice(0,3);
- if(final.length<3)final=catalog[primary];
- selected=null;chosen=null;
- $("gifts").innerHTML="";
- final.forEach((g,i)=>{
-  const el=document.createElement("button");
-  el.className="gift";
-  el.innerHTML=`<span class="tag">ВАРИАНТ ${i+1}</span><div class="emoji">${g[0]}</div><strong>${g[1]}</strong><small>${g[2]}</small>`;
-  el.onclick=()=>{
-   document.querySelectorAll(".gift").forEach(x=>x.classList.remove("selected"));
-   el.classList.add("selected");selected=g;chosen=g[1];$("share").disabled=false;
-   $("share").textContent="Подтвердить мой выбор ❤️";
-  };
-  $("gifts").appendChild(el);
- });
- $("bar").style.width="100%";
- show("result");
-}
-function finish(){
- if(!selected)return;
- $("chosen").textContent=selected[1];
- show("finish");
-}
-function resultText(){
- return "Моё новогоднее желание 🎄❤️\nМой выбор: "+(chosen||"Пока не выбрала")+
- "\n\nМои ответы:\n"+questions.map((q,i)=>q.title+"\n"+q.answers.find(a=>a[2]===answers[i])?.[1]).join("\n\n");
-}
-async function shareResult(){
- if(!chosen){finish();return}
- if($("result").classList.contains("hidden")===false){finish();return}
- const data=resultText();
- if(navigator.share){
-  try{await navigator.share({title:"Моё новогоднее желание ❤️",text:data})}
-  catch(e){}
- }else{
-  try{await navigator.clipboard.writeText(data);alert("Результат скопирован! Отправь его в WhatsApp ❤️")}
-  catch(e){alert(data)}
- }
-}
-function restart(){answers=[];index=0;selected=null;chosen=null;show("welcome")}
-for(let i=0;i<35;i++){
- const f=document.createElement("span");f.className="flake";f.textContent="❄";
- f.style.left=Math.random()*100+"%";
- f.style.fontSize=(8+Math.random()*12)+"px";
- f.style.animationDuration=(7+Math.random()*12)+"s";
- f.style.animationDelay=(-Math.random()*15)+"s";
- $("snow").appendChild(f);
-}
-$("share").onclick=()=>{if(!selected)return;if($("result").classList.contains("hidden")===false){finish();return}shareResult()};
+function selectGift(i,btn){state.selected=i;document.querySelectorAll('.result').forEach(x=>x.style.borderColor='#e7c77d55');btn.closest('.result').style.borderColor='#e7c77d'}
+function chosenText(){if(state.selected===null)return 'Женя ещё не выбрала один вариант';const p=state.picks[state.selected];return p.item[1]+' ('+names[p.cat]+')'}
+function shareText(){return 'Даниил, я прошла твоё новогоднее приключение ❤️ Мой выбор: '+chosenText()+'.'}
+function sendChoice(){if(state.selected===null){alert('Сначала выбери один из трёх вариантов ❤️');return}const msg=encodeURIComponent(shareText());location.href='https://wa.me/?text='+msg}
+async function copyChoice(){if(state.selected===null){alert('Сначала выбери один из трёх вариантов ❤️');return}try{await navigator.clipboard.writeText(shareText());alert('Ответ скопирован. Отправь его Даниилу ❤️')}catch(e){prompt('Скопируй свой ответ:',shareText())}}
+for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=['❄','✧','·'][i%3];f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*13)+'px';document.getElementById('snow').appendChild(f)}
 </script>
-</body>
-</html>
+</body></html>
